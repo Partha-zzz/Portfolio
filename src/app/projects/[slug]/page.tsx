@@ -1,8 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PROJECTS } from "@/data/projects";
-import BrutalButton from "@/components/BrutalButton";
+import { PROJECTS } from "../../../data/projects";
+import BrutalButton from "../../../components/BrutalButton";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -31,10 +31,9 @@ import {
   Trophy,
   Rocket,
   Compass,
-  Award,
 } from "lucide-react";
-import InteractiveMLPipeline from "@/components/InteractiveMLPipeline";
-import ProjectScreenshotGallery from "@/components/ProjectScreenshotGallery";
+import InteractiveMLPipeline from "../../../components/InteractiveMLPipeline";
+import ProjectScreenshotGallery from "../../../components/ProjectScreenshotGallery";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -77,7 +76,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
       <div>
         <Link
           href="/work"
-          className="inline-flex items-center gap-2 font-mono text-xs md:text-sm font-black bg-white dark:bg-[#1A1A1A] text-[#111111] dark:text-[#F7F7F2] px-4 py-2 border-2 border-[#111111] dark:border-[#F7F7F2] rounded-lg brutal-shadow-sm hover:bg-[#FFD600] hover:text-[#111111] dark:hover:bg-[#FFD600] dark:hover:text-[#111111] transition-colors mb-6"
+          className="inline-flex items-center gap-2 font-mono text-xs md:text-sm font-black bg-white dark:bg-[#222222] text-[#111111] dark:text-[#F7F7F2] px-4 py-2 border-2 border-[#111111] dark:border-[#77756F] rounded-lg brutal-shadow-sm hover:bg-[#FFD600] hover:text-[#111111] dark:hover:bg-[#FFD600] dark:hover:text-[#111111] transition-colors mb-6"
         >
           <ArrowLeft className="w-4 h-4 stroke-[3]" />
           BACK TO ALL PROJECTS
@@ -87,19 +86,19 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
       {/* Case Study Header */}
       <header className="space-y-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-sm font-black bg-[#111111] dark:bg-[#F7F7F2] text-[#FFD600] dark:text-[#111111] px-3 py-1 rounded border border-[#111111] dark:border-[#F7F7F2]">
+          <span className="font-mono text-sm font-black bg-[#111111] dark:bg-[#F7F7F2] text-[#FFD600] dark:text-[#111111] px-3 py-1 rounded border border-[#111111] dark:border-[#77756F]">
             PROJECT /{project.number}
           </span>
-          <span className="font-mono text-xs md:text-sm font-black bg-[#FFD600] text-[#111111] px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded uppercase">
+          <span className="font-mono text-xs md:text-sm font-black bg-[#FFD600] text-[#111111] px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded uppercase">
             {project.category}
           </span>
           {isNasaSpaceApps && (
             <>
-              <span className="font-mono text-xs md:text-sm font-black bg-[#FFD600] text-[#111111] px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded uppercase flex items-center gap-1.5">
+              <span className="font-mono text-xs md:text-sm font-black bg-[#FFD600] text-[#111111] px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded uppercase flex items-center gap-1.5">
                 <span>🏆</span>
                 <span>2ND RUNNER-UP | THIRD PLACE</span>
               </span>
-              <span className="font-mono text-xs md:text-sm font-black bg-[#635BFF] text-white px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded uppercase">
+              <span className="font-mono text-xs md:text-sm font-black bg-[#635BFF] text-white px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded uppercase">
                 NASA SPACE APPS CHALLENGE 2026
               </span>
               <span className="font-mono text-xs md:text-sm font-black bg-[#111111] dark:bg-[#F7F7F2] text-[#FFD600] dark:text-[#111111] px-3 py-1 border border-[#111111] rounded uppercase">
@@ -108,22 +107,22 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </>
           )}
           {isIPLMind && (
-            <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded uppercase">
+            <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded uppercase">
               AI × CRICKET × INFERENCE
             </span>
           )}
           {isResQAI && (
-            <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded uppercase">
+            <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded uppercase">
               AI × CRISIS RESPONSE
             </span>
           )}
           {isBharatFarm && (
-            <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded uppercase">
+            <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded uppercase">
               AI × AGRICULTURE
             </span>
           )}
           {isCaliforniaHousing && (
-            <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded uppercase">
+            <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded uppercase">
               MACHINE LEARNING × REGRESSION
             </span>
           )}
@@ -139,7 +138,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* Project Metadata Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
-          <div className="bg-white dark:bg-[#1A1A1A] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl brutal-shadow-sm">
+          <div className="bg-white dark:bg-[#222222] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl brutal-shadow-sm">
             <span className="block font-mono text-xs font-black text-[#635BFF] dark:text-[#FFD600] uppercase mb-1">
               {isNasaSpaceApps ? "EVENT" : "TYPE"}
             </span>
@@ -147,7 +146,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               {isNasaSpaceApps ? project.event || "NASA Space Apps Challenge 2026" : project.type || "Software Project"}
             </span>
           </div>
-          <div className="bg-white dark:bg-[#1A1A1A] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl brutal-shadow-sm">
+          <div className="bg-white dark:bg-[#222222] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl brutal-shadow-sm">
             <span className="block font-mono text-xs font-black text-[#635BFF] dark:text-[#FFD600] uppercase mb-1">
               {isNasaSpaceApps ? "LOCATION" : "DOMAIN"}
             </span>
@@ -155,7 +154,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               {isNasaSpaceApps ? project.location || "Haldia, West Bengal, India" : project.domain || project.category}
             </span>
           </div>
-          <div className="bg-white dark:bg-[#1A1A1A] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl brutal-shadow-sm">
+          <div className="bg-white dark:bg-[#222222] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl brutal-shadow-sm">
             <span className="block font-mono text-xs font-black text-[#635BFF] dark:text-[#FFD600] uppercase mb-1">
               {isNasaSpaceApps ? "DURATION" : "ARCHITECTURE"}
             </span>
@@ -163,7 +162,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               {isNasaSpaceApps ? project.duration || "36-Hour Hackathon" : project.architecture || "Full-Stack"}
             </span>
           </div>
-          <div className="bg-white dark:bg-[#1A1A1A] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl brutal-shadow-sm">
+          <div className="bg-white dark:bg-[#222222] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl brutal-shadow-sm">
             <span className="block font-mono text-xs font-black text-[#635BFF] dark:text-[#FFD600] uppercase mb-1">
               {isNasaSpaceApps ? "ACHIEVEMENT" : "TEAM / ROLE"}
             </span>
@@ -177,12 +176,12 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         <div className="flex flex-wrap items-center gap-4 pt-2">
           {project.demo && (
             <BrutalButton href={project.demo} variant="yellow" size={isNasaSpaceApps ? "lg" : "md"} external icon>
-              {isNasaSpaceApps ? "VISIT LIVE WEBSITE ↗" : "LIVE DEMO ↗"}
+              {isNasaSpaceApps ? "VISIT LIVE WEBSITE" : "LIVE DEMO"}
             </BrutalButton>
           )}
           {project.github && (
             <BrutalButton href={project.github} variant="purple" size="md" external icon>
-              GITHUB ↗
+              GITHUB
             </BrutalButton>
           )}
           {isNasaSpaceApps && (
@@ -195,7 +194,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
       {/* Hero Visual Container */}
       <div
-        className="w-full border-3 border-[#111111] dark:border-[#F7F7F2] rounded-3xl p-8 md:p-14 brutal-shadow-lg relative overflow-hidden flex flex-col justify-between min-h-[280px]"
+        className="w-full border-3 border-[#111111] dark:border-[#77756F] rounded-3xl p-8 md:p-14 brutal-shadow-lg relative overflow-hidden flex flex-col justify-between min-h-[280px]"
         style={{ backgroundColor: project.imageBg }}
       >
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#111111_3px,transparent_3px)] [background-size:24px_24px]" />
@@ -267,7 +266,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         {isCaliforniaHousing ? (
           <>
             {/* 01 — OVERVIEW */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <BookOpen className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -287,7 +286,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   <div className="font-extrabold text-3xl sm:text-4xl mb-1">20,640</div>
                   <div className="font-mono text-xs font-black uppercase">DATA RECORDS</div>
                 </div>
-                <div className="bg-white dark:bg-[#242424] text-[#111111] dark:text-[#F7F7F2] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-5 brutal-shadow-sm text-center">
+                <div className="bg-white dark:bg-[#272727] text-[#111111] dark:text-[#F7F7F2] border-3 border-[#111111] dark:border-[#77756F] rounded-xl p-5 brutal-shadow-sm text-center">
                   <div className="font-extrabold text-3xl sm:text-4xl mb-1 text-[#635BFF] dark:text-[#FFD600]">80 / 20</div>
                   <div className="font-mono text-xs font-black uppercase">TRAIN / TEST</div>
                 </div>
@@ -295,7 +294,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   <div className="font-extrabold text-2xl sm:text-3xl mb-1 text-[#FFD600]">$47,197.67</div>
                   <div className="font-mono text-xs font-black uppercase text-white">TEST RMSE</div>
                 </div>
-                <div className="bg-[#111111] text-white border-3 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-5 brutal-shadow-sm text-center">
+                <div className="bg-[#111111] text-white border-3 border-[#111111] dark:border-[#77756F] rounded-xl p-5 brutal-shadow-sm text-center">
                   <div className="font-extrabold text-xl sm:text-2xl mb-1 text-[#FFD600]">RANDOM FOREST</div>
                   <div className="font-mono text-xs font-black uppercase text-[#F7F7F2]">PRIMARY MODEL</div>
                 </div>
@@ -328,7 +327,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 02 — THE PROBLEM */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <AlertTriangle className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -342,13 +341,13 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 The goal was to build a reproducible, leak-free regression pipeline capable of estimating median house values from geographic, demographic, and housing-related features.
               </p>
 
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-6 rounded-xl mb-6">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-6 rounded-xl mb-6">
                 <h4 className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 rounded inline-block mb-4 uppercase">
                   RELEVANT INPUT FEATURES
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
                   {["longitude", "latitude", "housing_median_age", "total_rooms", "total_bedrooms", "population", "households", "median_income", "ocean_proximity"].map((feat) => (
-                    <div key={feat} className="bg-white dark:bg-[#111111] p-3 border border-[#111111] dark:border-[#F7F7F2] rounded flex items-center gap-2">
+                    <div key={feat} className="bg-white dark:bg-[#111111] p-3 border border-[#111111] dark:border-[#77756F] rounded flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#635BFF] dark:text-[#FFD600] shrink-0" />
                       <span>{feat}</span>
                     </div>
@@ -363,7 +362,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 03 — DATA & SAMPLING */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <Layers className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -374,7 +373,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 STRATIFIED SAMPLING & INCOME DISTRIBUTION
               </h3>
               <p className="text-base sm:text-lg font-medium text-[#111111]/85 dark:text-[#F7F7F2]/85 leading-relaxed mb-6">
-                The California Housing Prices dataset contains 20,640 records derived from the 1990 California Census. To prevent sampling bias, median income was identified as a critical feature, and stratified sampling was performed using temporary income categories (<code className="bg-[#F7F7F2] dark:bg-[#242424] px-1.5 py-0.5 border rounded">income_cat</code>) to ensure representative distribution across the 80% training and 20% test sets.
+                The California Housing Prices dataset contains 20,640 records derived from the 1990 California Census. To prevent sampling bias, median income was identified as a critical feature, and stratified sampling was performed using temporary income categories (<code className="bg-[#F7F7F2] dark:bg-[#272727] px-1.5 py-0.5 border rounded">income_cat</code>) to ensure representative distribution across the 80% training and 20% test sets.
               </p>
 
               <div className="bg-[#111111] text-[#F7F7F2] p-5 rounded-xl border-3 border-[#111111] font-mono text-xs mb-4">
@@ -388,7 +387,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 04 — DATA PREPROCESSING */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <Wrench className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -400,7 +399,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                   <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-2.5 py-1 border border-black rounded inline-block mb-3">
                     NUMERICAL FEATURES PIPELINE
                   </span>
@@ -410,7 +409,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   </ul>
                 </div>
 
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                   <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-2.5 py-1 rounded inline-block mb-3">
                     CATEGORICAL FEATURE PIPELINE
                   </span>
@@ -427,7 +426,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 05 — MODEL */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <Cpu className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -438,15 +437,15 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 RANDOM FOREST REGRESSOR
               </h3>
               <p className="text-base sm:text-lg font-medium text-[#111111]/85 dark:text-[#F7F7F2]/85 leading-relaxed mb-6">
-                The primary model configured for final evaluation is <code className="bg-[#F7F7F2] dark:bg-[#242424] px-1.5 py-0.5 border rounded font-mono text-sm font-bold">RandomForestRegressor(random_state=42)</code>.
+                The primary model configured for final evaluation is <code className="bg-[#F7F7F2] dark:bg-[#272727] px-1.5 py-0.5 border rounded font-mono text-sm font-bold break-words [overflow-wrap:anywhere]">RandomForestRegressor(random_state=42)</code>.
               </p>
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2] leading-relaxed">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2] leading-relaxed">
                 Random Forest combines multiple decision trees and averages their individual regression predictions. This ensemble strategy enables the model to capture complex nonlinear relationships and multi-feature interactions across spatial and demographic census attributes.
               </div>
             </section>
 
             {/* 06 — MODEL PIPELINE & PERSISTENCE */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <Network className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -486,13 +485,13 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 </div>
               </div>
 
-              <p className="font-mono text-xs md:text-sm font-bold text-[#111111]/80 dark:text-[#F7F7F2]/80 bg-[#F7F7F2] dark:bg-[#242424] p-4 border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl leading-relaxed">
+              <p className="font-mono text-xs md:text-sm font-bold text-[#111111]/80 dark:text-[#F7F7F2]/80 bg-[#F7F7F2] dark:bg-[#272727] p-4 border-2 border-[#111111] dark:border-[#77756F] rounded-xl leading-relaxed">
                 Both the trained RandomForestRegressor model and the fitted Scikit-learn preprocessing ColumnTransformer are serialized and persisted using Joblib. This ensures exact, reproducible feature transformation during downstream inference without needing to refit scalers.
               </p>
             </section>
 
             {/* 07 — EVALUATION */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <Activity className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -517,13 +516,13 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 </div>
               </div>
 
-              <p className="font-mono text-xs md:text-sm font-bold text-[#111111]/85 dark:text-[#F7F7F2]/85 bg-[#F7F7F2] dark:bg-[#242424] p-4 border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl leading-relaxed">
+              <p className="font-mono text-xs md:text-sm font-bold text-[#111111]/85 dark:text-[#F7F7F2]/85 bg-[#F7F7F2] dark:bg-[#272727] p-4 border-2 border-[#111111] dark:border-[#77756F] rounded-xl leading-relaxed">
                 Root Mean Squared Error (RMSE) measures the typical magnitude of prediction error in the same units as the target variable ($), penalizing larger prediction discrepancies more heavily to evaluate overall regression performance.
               </p>
             </section>
 
             {/* 08 — OUTPUT & INFERENCE */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <FileSpreadsheet className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -534,7 +533,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 STANDALONE INFERENCE WORKFLOW & OUTPUT CSV
               </h3>
 
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-6 rounded-xl mb-6">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-6 rounded-xl mb-6">
                 <h4 className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 rounded inline-block mb-4 uppercase">
                   INFERENCE WORKFLOW STEPS
                 </h4>
@@ -562,7 +561,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 09 — MODEL COMPARISON */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <Sparkles className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -579,7 +578,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   { name: "Decision Tree Regression", desc: "Nonlinear single decision tree model evaluated for split performance." },
                   { name: "Random Forest Regression", desc: "Primary selected ensemble regression model achieving best overall test performance." },
                 ].map((m, idx) => (
-                  <div key={m.name} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl flex items-start gap-3">
+                  <div key={m.name} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl flex items-start gap-3">
                     <span className="font-black bg-[#FFD600] text-[#111111] px-2 py-0.5 border border-black rounded shrink-0">
                       0{idx + 1}
                     </span>
@@ -593,7 +592,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 10 — WHAT I LEARNED */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <BookOpen className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -618,7 +617,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 ].map((lesson, idx) => (
                   <div
                     key={idx}
-                    className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-4 brutal-shadow-sm flex items-start gap-3 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]"
+                    className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-4 brutal-shadow-sm flex items-start gap-3 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]"
                   >
                     <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-2 py-0.5 rounded shrink-0">
                       {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
@@ -630,7 +629,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* REPOSITORY */}
-            <section className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md text-center space-y-4">
+            <section className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md text-center space-y-4">
               <div className="font-mono text-xs font-black bg-white inline-block px-3 py-1 border border-black rounded uppercase">
                 REPOSITORIES & CODE
               </div>
@@ -639,7 +638,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </h3>
               <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                 <BrutalButton href={project.github} variant="black" size="lg" external icon>
-                  VIEW REPOSITORY ↗
+                  VIEW REPOSITORY
                 </BrutalButton>
               </div>
             </section>
@@ -647,7 +646,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         ) : isDataAnalytics ? (
           <>
             {/* 01 — THE STORY */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <BookOpen className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -700,23 +699,23 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
               {/* Workflow Step Progression Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 font-mono text-xs text-center font-bold">
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-3 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-3 rounded-xl">
                   <span className="bg-[#FFD600] text-[#111111] px-2 py-0.5 rounded text-[10px] block mb-1 font-black">01</span>
                   <span>CLEAN THE DATA</span>
                 </div>
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-3 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-3 rounded-xl">
                   <span className="bg-[#635BFF] text-white px-2 py-0.5 rounded text-[10px] block mb-1 font-black">02</span>
                   <span>UNDERSTAND THE DATA</span>
                 </div>
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-3 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-3 rounded-xl">
                   <span className="bg-[#111111] dark:bg-[#F7F7F2] text-[#FFD600] dark:text-[#111111] px-2 py-0.5 rounded text-[10px] block mb-1 font-black">03</span>
                   <span>QUERY THE DATA</span>
                 </div>
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-3 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-3 rounded-xl">
                   <span className="bg-[#FFD600] text-[#111111] px-2 py-0.5 rounded text-[10px] block mb-1 font-black">04</span>
                   <span>ANALYZE A DOMAIN DATASET</span>
                 </div>
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-3 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-3 rounded-xl">
                   <span className="bg-[#635BFF] text-white px-2 py-0.5 rounded text-[10px] block mb-1 font-black">05</span>
                   <span>HANDLE REAL-WORLD MESSY DATA</span>
                 </div>
@@ -724,7 +723,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 02 — PROJECT 01 DATA CLEANING & PREPARATION */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <FileSpreadsheet className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -746,7 +745,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 A practical data-cleaning exercise using a transactional dataset containing 1,200 records.
               </p>
 
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-6 rounded-xl mb-6">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-6 rounded-xl mb-6">
                 <h4 className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 rounded inline-block mb-4 uppercase">
                   VERIFIED CLEANING TASKS
                 </h4>
@@ -780,7 +779,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
               <div className="flex flex-wrap gap-2">
                 {["Python", "Pandas", "OpenPyXL", "Jupyter Notebook"].map((tool) => (
-                  <span key={tool} className="font-mono text-xs font-black bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded brutal-shadow-sm">
+                  <span key={tool} className="font-mono text-xs font-black bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded brutal-shadow-sm">
                     #{tool}
                   </span>
                 ))}
@@ -788,7 +787,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 03 — PROJECT 02 EXPLORATORY DATA ANALYSIS */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <BarChart2 className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -810,7 +809,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 An exploratory analysis of transactional sales data to understand sales, orders, product performance and data quality.
               </p>
 
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-6 rounded-xl mb-6">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-6 rounded-xl mb-6">
                 <h4 className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-3 py-1 border border-black rounded inline-block mb-4 uppercase">
                   VERIFIED EXPLORATORY WORK
                 </h4>
@@ -844,7 +843,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
               <div className="flex flex-wrap gap-2">
                 {["Python", "Pandas", "Matplotlib", "Seaborn", "Jupyter Notebook"].map((tool) => (
-                  <span key={tool} className="font-mono text-xs font-black bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded brutal-shadow-sm">
+                  <span key={tool} className="font-mono text-xs font-black bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded brutal-shadow-sm">
                     #{tool}
                   </span>
                 ))}
@@ -852,7 +851,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 04 — PROJECT 03 SQL DATA ANALYSIS */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <Database className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -887,13 +886,13 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 </div>
               </div>
 
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-6 rounded-xl mb-6">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-6 rounded-xl mb-6">
                 <h4 className="font-mono text-xs font-black bg-[#111111] text-[#FFD600] px-3 py-1 rounded inline-block mb-4 uppercase">
                   ACTUAL SQL CONCEPTS PRACTICED
                 </h4>
                 <div className="flex flex-wrap gap-3 font-mono text-xs font-black">
                   {["SELECT", "WHERE", "ORDER BY", "GROUP BY", "COUNT()", "SUM()", "AVG()"].map((sqlCmd) => (
-                    <span key={sqlCmd} className="bg-white dark:bg-[#111111] text-[#635BFF] dark:text-[#FFD600] px-3 py-1.5 border-2 border-[#111111] dark:border-[#F7F7F2] rounded">
+                    <span key={sqlCmd} className="bg-white dark:bg-[#111111] text-[#635BFF] dark:text-[#FFD600] px-3 py-1.5 border-2 border-[#111111] dark:border-[#77756F] rounded">
                       {sqlCmd}
                     </span>
                   ))}
@@ -902,7 +901,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
               <div className="flex flex-wrap gap-2">
                 {["Python", "SQLite", "SQL", "Pandas", "Jupyter Notebook"].map((tool) => (
-                  <span key={tool} className="font-mono text-xs font-black bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded brutal-shadow-sm">
+                  <span key={tool} className="font-mono text-xs font-black bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded brutal-shadow-sm">
                     #{tool}
                   </span>
                 ))}
@@ -910,7 +909,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 05 — PROJECT 04 PHARMACEUTICAL SALES ANALYSIS */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <Filter className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -932,7 +931,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 Analysis of daily pharmaceutical sales data to identify patterns across ATC drug categories.
               </p>
 
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-6 rounded-xl mb-6">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-6 rounded-xl mb-6">
                 <h4 className="font-mono text-xs font-black bg-[#635BFF] text-white px-3 py-1 rounded inline-block mb-4 uppercase">
                   DOCUMENTED ANALYSIS
                 </h4>
@@ -966,7 +965,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
               <div className="flex flex-wrap gap-2">
                 {["Python", "Pandas", "Matplotlib", "Jupyter Notebook"].map((tool) => (
-                  <span key={tool} className="font-mono text-xs font-black bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded brutal-shadow-sm">
+                  <span key={tool} className="font-mono text-xs font-black bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded brutal-shadow-sm">
                     #{tool}
                   </span>
                 ))}
@@ -974,7 +973,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 06 — PROJECT 05 NETFLIX DATA CLEANING */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <FileSpreadsheet className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -996,7 +995,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 A real-world dataset-cleaning exercise using the Netflix Movies and TV Shows dataset from Kaggle.
               </p>
 
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-6 rounded-xl mb-6">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-6 rounded-xl mb-6">
                 <h4 className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-3 py-1 border border-black rounded inline-block mb-4 uppercase">
                   VERIFIED CLEANING TASKS
                 </h4>
@@ -1038,7 +1037,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
               <div className="flex flex-wrap gap-2">
                 {["Python", "Pandas", "Regex", "Jupyter Notebook"].map((tool) => (
-                  <span key={tool} className="font-mono text-xs font-black bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] px-3 py-1 border-2 border-[#111111] dark:border-[#F7F7F2] rounded brutal-shadow-sm">
+                  <span key={tool} className="font-mono text-xs font-black bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded brutal-shadow-sm">
                     #{tool}
                   </span>
                 ))}
@@ -1046,7 +1045,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 07 — SKILLS DEVELOPED */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <Cpu className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1058,7 +1057,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                   <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-2.5 py-1 border border-black rounded inline-block mb-3">
                     DATA CLEANING
                   </span>
@@ -1070,7 +1069,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   </ul>
                 </div>
 
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                   <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-2.5 py-1 rounded inline-block mb-3">
                     EXPLORATORY ANALYSIS
                   </span>
@@ -1082,7 +1081,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   </ul>
                 </div>
 
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                   <span className="font-mono text-xs font-black bg-[#111111] dark:bg-[#F7F7F2] text-[#FFD600] dark:text-[#111111] px-2.5 py-1 rounded inline-block mb-3">
                     SQL
                   </span>
@@ -1096,7 +1095,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                   <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-2.5 py-1 rounded inline-block mb-3">
                     VISUALIZATION
                   </span>
@@ -1106,7 +1105,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   </ul>
                 </div>
 
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                   <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-2.5 py-1 border border-black rounded inline-block mb-3">
                     DATA HANDLING
                   </span>
@@ -1119,7 +1118,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </div>
 
               {/* Technology Strip Centerpiece */}
-              <div className="mt-8 pt-6 border-t-2 border-[#111111] dark:border-[#F7F7F2]">
+              <div className="mt-8 pt-6 border-t-2 border-[#111111] dark:border-[#77756F]">
                 <span className="font-mono text-xs font-black text-[#635BFF] dark:text-[#FFD600] block mb-3 uppercase">
                   VERIFIED TOOLKIT STRIP
                 </span>
@@ -1134,7 +1133,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 08 — WHAT I LEARNED */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <BookOpen className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1155,7 +1154,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 ].map((lesson, idx) => (
                   <div
                     key={idx}
-                    className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-5 brutal-shadow-sm flex items-start gap-3"
+                    className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-5 brutal-shadow-sm flex items-start gap-3"
                   >
                     <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-2 py-0.5 rounded shrink-0">
                       0{idx + 1}
@@ -1169,7 +1168,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 09 — CURRENT SCOPE */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
               <div className="flex items-center gap-3 mb-4">
                 <AlertTriangle className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1184,7 +1183,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                   <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-2.5 py-1 rounded inline-block mb-3">
                     WHAT THE REPOSITORY DEMONSTRATES
                   </span>
@@ -1197,7 +1196,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   </ul>
                 </div>
 
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                   <span className="font-mono text-xs font-black bg-[#111111] dark:bg-[#F7F7F2] text-[#FFD600] dark:text-[#111111] px-2.5 py-1 rounded inline-block mb-3">
                     WHAT IS OUT OF SCOPE
                   </span>
@@ -1213,7 +1212,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 10 — REPOSITORY */}
-            <section className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md text-center space-y-4">
+            <section className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md text-center space-y-4">
               <div className="font-mono text-xs font-black bg-white inline-block px-3 py-1 border border-black rounded uppercase">
                 10 — REPOSITORY
               </div>
@@ -1222,7 +1221,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </h3>
               <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                 <BrutalButton href={project.github} variant="black" size="lg" external icon>
-                  VIEW REPOSITORY ↗
+                  VIEW REPOSITORY
                 </BrutalButton>
               </div>
             </section>
@@ -1274,7 +1273,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 {project.demo && (
                   <BrutalButton href={project.demo} variant="black" size="md" external icon>
-                    VISIT LIVE WEBSITE ↗
+                    VISIT LIVE WEBSITE
                   </BrutalButton>
                 )}
                 <BrutalButton href="/certifications" variant="white" size="md" icon>
@@ -1284,7 +1283,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 01 — THE VISION & OVERVIEW */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md space-y-6">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md space-y-6">
               <div className="flex items-center gap-3">
                 <Rocket className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1300,7 +1299,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 {project.longDescription}
               </p>
 
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 sm:p-6 rounded-xl space-y-3">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 sm:p-6 rounded-xl space-y-3">
                 <span className="font-mono text-xs font-black uppercase tracking-wider text-[#635BFF] dark:text-[#FFD600] block">
                   CHALLENGE & PURPOSE
                 </span>
@@ -1321,7 +1320,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   {project.highlights?.map((highlight, idx) => (
                     <div
                       key={idx}
-                      className="bg-white dark:bg-[#1A1A1A] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-4 brutal-shadow-sm flex items-start gap-2.5"
+                      className="bg-white dark:bg-[#222222] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-4 brutal-shadow-sm flex items-start gap-2.5"
                     >
                       <CheckCircle2 className="w-4 h-4 text-[#635BFF] dark:text-[#FFD600] shrink-0 mt-0.5" />
                       <span className="font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
@@ -1334,8 +1333,8 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 02 — INTERACTIVE SCREENSHOT GALLERY (WITH LIGHTBOX) */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#111111]/15 dark:border-[#F7F7F2]/20 pb-4">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#111111]/15 dark:border-[#77756F]/20 pb-4">
                 <div className="flex items-center gap-3">
                   <Compass className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                   <div>
@@ -1359,7 +1358,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 03 — NARRATIVE CHAPTERS */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md space-y-6">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md space-y-6">
               <div className="flex items-center gap-3">
                 <Layers className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1373,7 +1372,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                 {/* PROLOGUE — EARTH ORBIT & ISS */}
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-6 brutal-shadow-sm space-y-4 flex flex-col justify-between">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-6 brutal-shadow-sm space-y-4 flex flex-col justify-between">
                   <div className="space-y-3">
                     <span className="font-mono text-xs font-black px-2.5 py-0.5 bg-[#111111] text-white rounded uppercase inline-block">
                       PROLOGUE // INTRODUCTORY SEQUENCE
@@ -1385,7 +1384,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                       The journey begins in Earth&apos;s orbit, introducing the International Space Station and an astronaut narrator who welcomes younger audiences into the forgotten history of space exploration.
                     </p>
                   </div>
-                  <div className="pt-3 border-t border-[#111111]/15 dark:border-[#F7F7F2]/20">
+                  <div className="pt-3 border-t border-[#111111]/15 dark:border-[#77756F]/20">
                     <span className="font-mono text-[11px] font-bold text-[#111111]/60 dark:text-[#F7F7F2]/60 uppercase tracking-wider block">
                       ROLE: INTRODUCTORY SEQUENCE (NOT CHAPTER 01)
                     </span>
@@ -1393,7 +1392,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 </div>
 
                 {/* CHAPTER 01 — THE MOON */}
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-6 brutal-shadow-sm space-y-4 flex flex-col justify-between">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-6 brutal-shadow-sm space-y-4 flex flex-col justify-between">
                   <div className="space-y-3">
                     <span className="font-mono text-xs font-black px-2.5 py-0.5 bg-[#635BFF] text-white rounded uppercase inline-block">
                       CHAPTER 01 // LUNAR MISSIONS
@@ -1406,7 +1405,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                     </p>
                   </div>
 
-                  <div className="space-y-2 pt-3 border-t border-[#111111]/15 dark:border-[#F7F7F2]/20">
+                  <div className="space-y-2 pt-3 border-t border-[#111111]/15 dark:border-[#77756F]/20">
                     <span className="font-mono text-[11px] font-black uppercase text-[#635BFF] dark:text-[#FFD600] tracking-wider block">
                       FEATURED MISSIONS / EQUIPMENT:
                     </span>
@@ -1428,7 +1427,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 </div>
 
                 {/* CHAPTER 02 — THE MARS */}
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-6 brutal-shadow-sm space-y-4 flex flex-col justify-between">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-6 brutal-shadow-sm space-y-4 flex flex-col justify-between">
                   <div className="space-y-3">
                     <span className="font-mono text-xs font-black px-2.5 py-0.5 bg-[#FFD600] text-[#111111] rounded uppercase inline-block border border-[#111111]">
                       CHAPTER 02 // MARTIAN EXPLORATION
@@ -1441,7 +1440,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                     </p>
                   </div>
 
-                  <div className="space-y-2 pt-3 border-t border-[#111111]/15 dark:border-[#F7F7F2]/20">
+                  <div className="space-y-2 pt-3 border-t border-[#111111]/15 dark:border-[#77756F]/20">
                     <span className="font-mono text-[11px] font-black uppercase text-[#111111] dark:text-[#FFD600] tracking-wider block">
                       FEATURED MISSIONS & ROVERS:
                     </span>
@@ -1463,7 +1462,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 </div>
 
                 {/* ADDITIONAL SPACE SEGMENT — KEPLER SPACE TELESCOPE */}
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-6 brutal-shadow-sm space-y-4 flex flex-col justify-between">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-6 brutal-shadow-sm space-y-4 flex flex-col justify-between">
                   <div className="space-y-3">
                     <span className="font-mono text-xs font-black px-2.5 py-0.5 bg-[#111111] dark:bg-[#F7F7F2] text-[#FFD600] dark:text-[#111111] rounded uppercase inline-block border border-[#111111]">
                       ADDITIONAL SPACE SEGMENT
@@ -1476,8 +1475,8 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[#111111]/15 dark:border-[#F7F7F2]/20">
-                    <div className="bg-white dark:bg-[#1A1A1A] border border-[#111111] dark:border-[#F7F7F2] rounded-lg p-3 font-mono text-xs text-[#111111]/80 dark:text-[#F7F7F2]/80">
+                  <div className="pt-3 border-t border-[#111111]/15 dark:border-[#77756F]/20">
+                    <div className="bg-white dark:bg-[#222222] border border-[#111111] dark:border-[#77756F] rounded-lg p-3 font-mono text-xs text-[#111111]/80 dark:text-[#F7F7F2]/80">
                       <strong>NOTE:</strong> Separate space-based storytelling segment exploring exoplanet discovery — not a Mars mission.
                     </div>
                   </div>
@@ -1486,7 +1485,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 04 — COLLABORATIVE TEAM EXPERIENCE & LESSONS */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md space-y-6">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md space-y-6">
               <div className="flex items-center gap-3">
                 <Users className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
                 <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1499,7 +1498,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </h3>
 
               <div className="space-y-4">
-                <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-5 brutal-shadow-sm">
+                <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-5 brutal-shadow-sm">
                   <span className="font-mono text-xs font-black text-[#635BFF] dark:text-[#FFD600] block mb-1">
                     TEAM COLLABORATION DYNAMICS
                   </span>
@@ -1512,7 +1511,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   {project.lessons.map((lesson, idx) => (
                     <div
                       key={idx}
-                      className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-5 brutal-shadow-sm"
+                      className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-5 brutal-shadow-sm"
                     >
                       <span className="font-mono text-xs font-black text-[#635BFF] dark:text-[#FFD600] block mb-1">
                         KEY TAKEAWAY #{idx + 1}
@@ -1527,7 +1526,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </section>
 
             {/* 05 — VISIT LIVE WEBSITE CTA */}
-            <section className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md text-center space-y-4">
+            <section className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md text-center space-y-4">
               <div className="font-mono text-xs font-black bg-white inline-block px-3 py-1 border border-black rounded uppercase">
                 EXPERIENCE THE LIVE PROJECT
               </div>
@@ -1539,7 +1538,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                 <BrutalButton href={project.demo!} variant="black" size="lg" external icon>
-                  VISIT LIVE WEBSITE ↗
+                  VISIT LIVE WEBSITE
                 </BrutalButton>
                 <BrutalButton href="/certifications" variant="purple" size="lg" icon>
                   VIEW AWARD IN CERTIFICATIONS ➔
@@ -1550,7 +1549,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         ) : (
           <>
             {/* 01 THE PROBLEM */}
-            <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+            <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
           <div className="flex items-center gap-3 mb-4">
             <AlertTriangle className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
             <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1570,7 +1569,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         </section>
 
         {/* 02 THE IDEA / SOLUTION */}
-        <section className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+        <section className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
           <div className="flex items-center gap-3 mb-4">
             <Lightbulb className="w-6 h-6 text-[#111111] stroke-[2.5]" />
             <h2 className="font-mono text-sm font-black text-[#111111] uppercase tracking-wider bg-white px-2.5 py-0.5 border border-[#111111] rounded">
@@ -1690,7 +1689,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* IPLMIND SECTION 03 — HYBRID REASONING ENGINE */}
         {isIPLMind && project.iplMindEngineFeatures && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Cpu className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1722,7 +1721,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {project.iplMindEngineFeatures.map((feat) => (
-                <div key={feat.title} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl brutal-shadow-sm">
+                <div key={feat.title} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl brutal-shadow-sm">
                   <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-2.5 py-1 border border-black rounded inline-block mb-2 uppercase">
                     {feat.title}
                   </span>
@@ -1737,7 +1736,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* IPLMIND SECTION 04 — SEMANTIC CONSTRAINT ENGINE */}
         {isIPLMind && project.semanticConstraintPoints && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <ShieldCheck className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1763,7 +1762,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
               {project.semanticConstraintPoints.map((pt, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl flex items-start gap-3">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#635BFF] dark:text-[#FFD600] shrink-0 mt-0.5 stroke-[2.5]" />
                   <span>{pt}</span>
                 </div>
@@ -1774,7 +1773,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* IPLMIND SECTION 05 — ADAPTIVE AI QUESTIONING */}
         {isIPLMind && project.adaptiveAiPoints && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Zap className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1804,7 +1803,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="space-y-3 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
               {project.adaptiveAiPoints.map((pt, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl flex items-start gap-3">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl flex items-start gap-3">
                   <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-2 py-0.5 rounded shrink-0">
                     0{idx + 1}
                   </span>
@@ -1817,7 +1816,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* IPLMIND SECTION 06 — CONFIDENCE ENGINE */}
         {isIPLMind && project.confidenceEnginePoints && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Activity className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1839,7 +1838,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {project.confidenceEnginePoints.map((pt, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl flex items-start gap-3 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl flex items-start gap-3 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
                   <CheckCircle2 className="w-5 h-5 text-[#635BFF] dark:text-[#FFD600] shrink-0 stroke-[2.5]" />
                   <span>{pt}</span>
                 </div>
@@ -1850,7 +1849,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* IPLMIND SECTION 07 — GLOBAL LEARNING */}
         {isIPLMind && project.globalLearningPoints && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Sparkles className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1877,7 +1876,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
               {project.globalLearningPoints.map((pt, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl flex items-start gap-3">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl flex items-start gap-3">
                   <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-2 py-0.5 border border-black rounded shrink-0">
                     0{idx + 1}
                   </span>
@@ -1890,7 +1889,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* IPLMIND SECTION 08 — THE DATA LAYER */}
         {isIPLMind && project.iplDataPoints && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Layers className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1903,7 +1902,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
               {project.iplDataPoints.map((pt, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl flex items-start gap-3">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#635BFF] dark:text-[#FFD600] shrink-0 stroke-[2.5]" />
                   <span>{pt}</span>
                 </div>
@@ -1914,7 +1913,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* IPLMIND SECTION 09 — THE EXPERIENCE */}
         {isIPLMind && project.iplExperiencePoints && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Globe className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1927,7 +1926,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
               {project.iplExperiencePoints.map((pt, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl flex items-start gap-3">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl flex items-start gap-3">
                   <span className="font-mono text-xs font-black bg-[#111111] dark:bg-[#F7F7F2] text-[#FFD600] dark:text-[#111111] px-2 py-0.5 rounded shrink-0">
                     0{idx + 1}
                   </span>
@@ -1940,7 +1939,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* IPLMIND SECTION 10 — BUILDING THE EXPERIENCE & VISUAL ENGINEERING */}
         {isIPLMind && project.iplVisualEngine && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Wrench className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -1957,7 +1956,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
               {project.iplVisualEngine.map((pt, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl flex items-start gap-3">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#635BFF] dark:text-[#FFD600] shrink-0 stroke-[2.5]" />
                   <span>{pt}</span>
                 </div>
@@ -1968,7 +1967,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* IPLMIND SECTION 11 — AI STACK + ARCHITECTURE */}
         {isIPLMind && project.iplAiStack && (
-          <section className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Network className="w-6 h-6 text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#FFD600] uppercase tracking-wider">
@@ -2022,7 +2021,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* BHARATFARM SECTION 03 — WHAT WE BUILT */}
         {isBharatFarm && project.whatWeBuilt && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Sparkles className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2037,7 +2036,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               {project.whatWeBuilt.map((feat) => (
                 <div
                   key={feat.title}
-                  className="bg-[#F7F7F2] dark:bg-[#242424] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-6 brutal-shadow-sm flex flex-col justify-between"
+                  className="bg-[#F7F7F2] dark:bg-[#272727] border-3 border-[#111111] dark:border-[#77756F] rounded-xl p-6 brutal-shadow-sm flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
@@ -2063,7 +2062,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* BHARATFARM SECTION 04 — TECHNOLOGY STACK */}
         {isBharatFarm && (
-          <section className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Cpu className="w-6 h-6 text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#FFD600] uppercase tracking-wider">
@@ -2088,7 +2087,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* BHARATFARM SECTION 05 — INTELLIGENCE LAYER */}
         {isBharatFarm && project.intelligencePoints && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Zap className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2099,7 +2098,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               AI, ML & CONSULTATION ADVISORY
             </h3>
 
-            <p className="text-sm md:text-base font-bold text-[#111111]/80 dark:text-[#F7F7F2]/80 mb-6 bg-[#F7F7F2] dark:bg-[#242424] p-4 border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl font-mono">
+            <p className="text-sm md:text-base font-bold text-[#111111]/80 dark:text-[#F7F7F2]/80 mb-6 bg-[#F7F7F2] dark:bg-[#272727] p-4 border-2 border-[#111111] dark:border-[#77756F] rounded-xl font-mono">
               Generative AI services (Gemini / OpenRouter) are integrated into the agricultural advisory layer to provide contextual farmer recommendations.
             </p>
 
@@ -2107,7 +2106,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               {project.intelligencePoints.map((pt, idx) => (
                 <div
                   key={idx}
-                  className="bg-white dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl brutal-shadow-sm flex items-start gap-3"
+                  className="bg-white dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl brutal-shadow-sm flex items-start gap-3"
                 >
                   <Zap className="w-5 h-5 text-[#635BFF] dark:text-[#FFD600] shrink-0 mt-0.5 stroke-[2.5]" />
                   <span className="font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2] leading-relaxed">
@@ -2121,7 +2120,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* BHARATFARM SECTION 06 — SYSTEM ARCHITECTURE */}
         {isBharatFarm && project.architectureStack && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Layers className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2132,13 +2131,13 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               NPM WORKSPACES MONOREPO (CLIENT / SERVER / SHARED)
             </h3>
 
-            <p className="font-mono text-xs md:text-sm text-[#111111]/90 dark:text-[#F7F7F2]/90 mb-8 bg-[#F7F7F2] dark:bg-[#242424] p-4 rounded-xl border-2 border-[#111111] dark:border-[#F7F7F2]">
+            <p className="font-mono text-xs md:text-sm text-[#111111]/90 dark:text-[#F7F7F2]/90 mb-8 bg-[#F7F7F2] dark:bg-[#272727] p-4 rounded-xl border-2 border-[#111111] dark:border-[#77756F]">
               The project is structured as a modular npm monorepo separating front-end client components, backend RESTful endpoints, and shared TypeScript domain interfaces.
             </p>
 
             {/* Visual Architecture Diagram */}
-            <div className="bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] border-3 border-[#111111] dark:border-[#F7F7F2] p-6 rounded-xl brutal-shadow mb-8 font-mono">
-              <div className="text-center font-extrabold text-base md:text-lg uppercase border-b-2 border-[#111111] dark:border-[#F7F7F2] pb-3 mb-6">
+            <div className="bg-white dark:bg-[#111111] text-[#111111] dark:text-[#F7F7F2] border-3 border-[#111111] dark:border-[#77756F] p-6 rounded-xl brutal-shadow mb-8 font-mono">
+              <div className="text-center font-extrabold text-base md:text-lg uppercase border-b-2 border-[#111111] dark:border-[#77756F] pb-3 mb-6">
                 BHARATFARM SYSTEM TOPOLOGY
               </div>
               <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-center text-xs font-bold">
@@ -2161,13 +2160,13 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="space-y-4">
               {project.architectureStack.map((st) => (
-                <div key={st.layer} className="bg-[#F7F7F2] dark:bg-[#242424] text-[#111111] dark:text-[#F7F7F2] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div key={st.layer} className="bg-[#F7F7F2] dark:bg-[#272727] text-[#111111] dark:text-[#F7F7F2] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-3 py-1 border border-[#111111] rounded shrink-0 w-fit">
                     {st.layer}
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {st.techs.map((t) => (
-                      <span key={t} className="font-mono text-xs font-extrabold bg-white dark:bg-[#1A1A1A] px-2.5 py-1 border border-[#111111] dark:border-[#F7F7F2] rounded">
+                      <span key={t} className="font-mono text-xs font-extrabold bg-white dark:bg-[#222222] px-2.5 py-1 border border-[#111111] dark:border-[#77756F] rounded">
                         {t}
                       </span>
                     ))}
@@ -2180,7 +2179,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* BHARATFARM SECTION 07 — BUILT FOR REAL USERS */}
         {isBharatFarm && project.builtForUsers && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Globe className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2193,7 +2192,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {project.builtForUsers.map((u) => (
-                <div key={u.title} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl brutal-shadow-sm">
+                <div key={u.title} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl brutal-shadow-sm">
                   <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-2.5 py-1 border border-[#111111] rounded inline-block mb-3">
                     {u.title}
                   </span>
@@ -2210,7 +2209,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* BHARATFARM SECTION 08 — PLATFORM ENGINEERING */}
         {isBharatFarm && project.platformEngineering && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <ShieldCheck className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2232,7 +2231,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {project.platformEngineering.map((eng, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl brutal-shadow-sm flex items-start gap-3">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl brutal-shadow-sm flex items-start gap-3">
                   <span className="font-mono text-xs font-black bg-[#111111] dark:bg-[#F7F7F2] text-[#FFD600] dark:text-[#111111] px-2 py-0.5 rounded">
                     0{idx + 1}
                   </span>
@@ -2247,7 +2246,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* BHARATFARM SECTION — WHAT THE SYSTEM ENABLES */}
         {isBharatFarm && project.enables && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <CheckCircle2 className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2261,7 +2260,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               {project.enables.map((cap, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-3 bg-[#FFD600] text-[#111111] p-4 border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl brutal-shadow-sm font-mono text-xs font-black"
+                  className="flex items-start gap-3 bg-[#FFD600] text-[#111111] p-4 border-2 border-[#111111] dark:border-[#77756F] rounded-xl brutal-shadow-sm font-mono text-xs font-black"
                 >
                   <CheckCircle2 className="w-5 h-5 text-[#111111] shrink-0 mt-0.5 stroke-[2.5]" />
                   <span>{cap}</span>
@@ -2273,7 +2272,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* RESQAI SPECIFIC SECTIONS 03 TO 11 */}
         {isResQAI && project.crisisPortalFeatures && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Activity className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2286,7 +2285,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {project.crisisPortalFeatures.map((c) => (
-                <div key={c.title} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl brutal-shadow-sm">
+                <div key={c.title} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl brutal-shadow-sm">
                   <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-2.5 py-1 border border-[#111111] rounded inline-block mb-3">
                     {c.title}
                   </span>
@@ -2300,7 +2299,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {isResQAI && project.realTimeCoordination && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Radio className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2326,7 +2325,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="space-y-3 font-mono text-xs md:text-sm font-bold text-[#111111] dark:text-[#F7F7F2]">
               {project.realTimeCoordination.map((pt, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl flex items-start gap-3">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl flex items-start gap-3">
                   <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-2 py-0.5 rounded shrink-0">
                     0{idx + 1}
                   </span>
@@ -2338,7 +2337,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {isResQAI && project.systemIsolationPoints && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Lock className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2350,17 +2349,17 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 font-mono text-xs text-center">
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl">
                 <div className="font-black text-sm bg-[#FFD600] text-[#111111] p-1.5 rounded border border-black mb-2">SYSTEM A</div>
                 <div className="text-[#111111]/80 dark:text-[#F7F7F2]/80 font-bold">• system_id_A data</div>
                 <div className="text-[#111111]/80 dark:text-[#F7F7F2]/80 font-bold">• Socket.IO Room A</div>
               </div>
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl">
                 <div className="font-black text-sm bg-[#635BFF] text-white p-1.5 rounded border border-black mb-2">SYSTEM B</div>
                 <div className="text-[#111111]/80 dark:text-[#F7F7F2]/80 font-bold">• system_id_B data</div>
                 <div className="text-[#111111]/80 dark:text-[#F7F7F2]/80 font-bold">• Socket.IO Room B</div>
               </div>
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl">
                 <div className="font-black text-sm bg-[#111111] dark:bg-[#F7F7F2] text-[#FFD600] dark:text-[#111111] p-1.5 rounded border border-black mb-2">SYSTEM C</div>
                 <div className="text-[#111111]/80 dark:text-[#F7F7F2]/80 font-bold">• system_id_C data</div>
                 <div className="text-[#111111]/80 dark:text-[#F7F7F2]/80 font-bold">• Socket.IO Room C</div>
@@ -2373,7 +2372,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
               {project.systemIsolationPoints.map((pt, idx) => (
-                <div key={idx} className="bg-white dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-3.5 rounded-lg flex items-center gap-2">
+                <div key={idx} className="bg-white dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-3.5 rounded-lg flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#635BFF] dark:text-[#FFD600] shrink-0 stroke-[3]" />
                   <span>{pt}</span>
                 </div>
@@ -2383,7 +2382,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {isResQAI && project.rescueBuilderFeatures && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Wrench className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2410,7 +2409,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               <span>RESPOND</span>
             </div>
 
-            <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl mb-6">
+            <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl mb-6">
               <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-2.5 py-1 rounded inline-block mb-2">
                 PUBLIC EMERGENCY ACCESS UX
               </span>
@@ -2421,7 +2420,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {project.rescueBuilderFeatures.map((f, idx) => (
-                <div key={idx} className="bg-white dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl flex items-start gap-3">
+                <div key={idx} className="bg-white dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl flex items-start gap-3">
                   <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-2 py-0.5 border border-black rounded shrink-0">
                     0{idx + 1}
                   </span>
@@ -2435,7 +2434,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {isResQAI && project.aiMapAnalysisPoints && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Eye className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2464,7 +2463,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {project.aiMapAnalysisPoints.map((pt, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-4 rounded-xl font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-4 rounded-xl font-mono text-xs font-bold text-[#111111] dark:text-[#F7F7F2]">
                   • {pt}
                 </div>
               ))}
@@ -2473,7 +2472,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {isResQAI && project.aiRouterStack && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Network className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2484,13 +2483,13 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               MULTI-PROVIDER FALLBACK ROUTER
             </h3>
 
-            <p className="font-mono text-xs md:text-sm font-bold text-[#111111]/80 dark:text-[#F7F7F2]/80 mb-6 bg-[#F7F7F2] dark:bg-[#242424] p-4 border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl">
+            <p className="font-mono text-xs md:text-sm font-bold text-[#111111]/80 dark:text-[#F7F7F2]/80 mb-6 bg-[#F7F7F2] dark:bg-[#272727] p-4 border-2 border-[#111111] dark:border-[#77756F] rounded-xl">
               Routes emergency advisory and map analysis queries through multiple AI providers, automatically falling back when a provider encounters rate limits or errors.
             </p>
 
             <div className="space-y-3 font-mono text-xs">
               {project.aiRouterStack.map((prov, idx) => (
-                <div key={prov.name} className="bg-white dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-3.5 rounded-xl flex items-center justify-between gap-4 brutal-shadow-sm">
+                <div key={prov.name} className="bg-white dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-3.5 rounded-xl flex items-center justify-between gap-4 brutal-shadow-sm">
                   <div className="flex items-center gap-3">
                     <span className="font-black bg-[#FFD600] text-[#111111] px-2.5 py-1 border border-black rounded">
                       STEP 0{idx + 1}
@@ -2509,7 +2508,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {isResQAI && project.locationStack && project.liveContextSources && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <MapPin className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2521,7 +2520,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                 <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-2.5 py-1 border border-black rounded inline-block mb-3">
                   LOCATION & MAPPING STACK
                 </span>
@@ -2532,7 +2531,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 </ul>
               </div>
 
-              <div className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl">
+              <div className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl">
                 <span className="font-mono text-xs font-black bg-[#635BFF] text-white px-2.5 py-1 rounded inline-block mb-3">
                   LIVE CONTEXT FEEDS
                 </span>
@@ -2547,7 +2546,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {isResQAI && project.builtForUsers && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Globe className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2560,7 +2559,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {project.builtForUsers.map((u) => (
-                <div key={u.title} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] p-5 rounded-xl brutal-shadow-sm">
+                <div key={u.title} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] p-5 rounded-xl brutal-shadow-sm">
                   <span className="font-mono text-xs font-black bg-[#FFD600] text-[#111111] px-2.5 py-1 border border-[#111111] rounded inline-block mb-3">
                     {u.title}
                   </span>
@@ -2576,7 +2575,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {isResQAI && project.engineeringHighlights && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Zap className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2589,7 +2588,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {project.engineeringHighlights.map((h) => (
-                <div key={h.title} className={`${h.bg} ${h.color} border-3 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-5 brutal-shadow-sm text-center flex flex-col justify-center`}>
+                <div key={h.title} className={`${h.bg} ${h.color} border-3 border-[#111111] dark:border-[#77756F] rounded-xl p-5 brutal-shadow-sm text-center flex flex-col justify-center`}>
                   <div className="font-extrabold text-2xl uppercase mb-1">{h.title}</div>
                   <div className="font-mono text-xs font-bold opacity-90">{h.subtitle}</div>
                 </div>
@@ -2600,7 +2599,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* RESQAI SECTION 12 — ARCHITECTURE & TECH STACK */}
         {isResQAI && (
-          <section className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Cpu className="w-6 h-6 text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#FFD600] uppercase tracking-wider">
@@ -2625,7 +2624,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* GENERIC PROJECTS (NON-BHARATFARM, NON-RESQAI, NON-IPLMIND) TECH STACK */}
         {!isBharatFarm && !isResQAI && !isIPLMind && (
-          <section className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Cpu className="w-6 h-6 text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#FFD600] uppercase tracking-wider">
@@ -2649,7 +2648,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {/* MY CONTRIBUTION */}
-        <section className="bg-[#111111] text-[#F7F7F2] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+        <section className="bg-[#111111] text-[#F7F7F2] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
           <div className="flex items-center gap-3 mb-4">
             <Users className="w-6 h-6 text-[#FFD600] stroke-[2.5]" />
             <h2 className="font-mono text-sm font-black text-[#FFD600] uppercase tracking-wider">
@@ -2675,7 +2674,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* ENGINEERING CHALLENGES (13 FOR IPLMIND, 14 FOR RESQAI) */}
         {isIPLMind && project.iplChallenges && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Flame className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2687,7 +2686,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </h3>
             <div className="space-y-4">
               {project.iplChallenges.map((c, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-5 brutal-shadow-sm">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-5 brutal-shadow-sm">
                   <span className="font-mono text-xs font-black text-[#635BFF] dark:text-[#FFD600] block mb-1 uppercase">
                     CHALLENGE 0{idx + 1}: {c.title}
                   </span>
@@ -2701,7 +2700,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {isResQAI && project.whatMadeItHard && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Flame className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2713,7 +2712,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </h3>
             <div className="space-y-4">
               {project.whatMadeItHard.map((c, idx) => (
-                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-5 brutal-shadow-sm">
+                <div key={idx} className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-5 brutal-shadow-sm">
                   <span className="font-mono text-xs font-black text-[#635BFF] dark:text-[#FFD600] block mb-1">
                     CHALLENGE #{idx + 1}: {c.title}
                   </span>
@@ -2728,7 +2727,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* RESQAI 15 — VERIFIED SYSTEM BEHAVIOR */}
         {isResQAI && project.verifiedBehavior && (
-          <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+          <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <CheckCircle2 className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
               <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2742,7 +2741,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               {project.verifiedBehavior.map((res, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-3 bg-[#FFD600] text-[#111111] p-4 border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl brutal-shadow-sm font-mono text-xs font-black"
+                  className="flex items-start gap-3 bg-[#FFD600] text-[#111111] p-4 border-2 border-[#111111] dark:border-[#77756F] rounded-xl brutal-shadow-sm font-mono text-xs font-black"
                 >
                   <CheckCircle2 className="w-5 h-5 text-[#111111] shrink-0 mt-0.5 stroke-[2.5]" />
                   <span>{res}</span>
@@ -2753,7 +2752,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         )}
 
         {/* WHAT WE LEARNED (SECTION 14 FOR IPLMIND, 09 FOR BHARATFARM, 16 FOR RESQAI, 07 FOR OTHERS) */}
-        <section className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md">
+        <section className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md">
           <div className="flex items-center gap-3 mb-4">
             <BookOpen className="w-6 h-6 text-[#635BFF] dark:text-[#FFD600] stroke-[2.5]" />
             <h2 className="font-mono text-sm font-black text-[#635BFF] dark:text-[#FFD600] uppercase tracking-wider">
@@ -2767,7 +2766,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             {project.lessons.map((lesson, idx) => (
               <div
                 key={idx}
-                className="bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-5 brutal-shadow-sm"
+                className="bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-5 brutal-shadow-sm"
               >
                 <span className="font-mono text-xs font-black text-[#635BFF] dark:text-[#FFD600] block mb-1">
                   LESSON #{idx + 1}
@@ -2781,7 +2780,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         </section>
 
         {/* GITHUB / LIVE DEMO BOTTOM LINKS (SECTION 15 FOR IPLMIND) */}
-        <section className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-md text-center space-y-4">
+        <section className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-md text-center space-y-4">
           <div className="font-mono text-xs font-black bg-white inline-block px-3 py-1 border border-black rounded uppercase">
             {isIPLMind ? "15 — GITHUB / LIVE PROJECT" : "EXPLORE PROJECT"}
           </div>
@@ -2790,11 +2789,11 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
           </h3>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <BrutalButton href={project.github} variant="black" size="lg" external icon>
-              GITHUB REPOSITORY ↗
+              GITHUB REPOSITORY
             </BrutalButton>
             {project.demo && (
               <BrutalButton href={project.demo} variant="purple" size="lg" external icon>
-                LIVE DEMO ↗
+                LIVE DEMO
               </BrutalButton>
             )}
           </div>

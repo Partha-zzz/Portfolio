@@ -1,23 +1,16 @@
-"use client";
-
 import React from "react";
-import Image from "next/image";
-import SectionHeading from "@/components/SectionHeading";
-import SkillCard from "@/components/SkillCard";
-import BrutalButton from "@/components/BrutalButton";
-import { SKILL_GROUPS } from "@/data/skills";
+import SectionHeading from "../../components/SectionHeading";
+import FlipPhoto from "../../components/FlipPhoto";
+import HobbyTV from "../../components/HobbyTV";
+import SkillCard from "../../components/SkillCard";
+import BrutalButton from "../../components/BrutalButton";
+import { SKILL_GROUPS } from "../../data/skills";
 import {
   GraduationCap,
   Sparkles,
   Rocket,
   Brain,
-  Tv,
-  BookOpen,
-  Film,
-  Search,
-  Compass,
 } from "lucide-react";
-import { motion } from "framer-motion";
 
 export default function AboutPage() {
   return (
@@ -26,18 +19,14 @@ export default function AboutPage() {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left Column: Typography & Introduction */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="inline-block bg-[#635BFF] text-white font-mono text-xs md:text-sm font-black px-3.5 py-1.5 border-2 border-[#111111] dark:border-[#F7F7F2] rounded-md brutal-shadow-sm uppercase tracking-widest">
-            DEVELOPER PROFILE ⚡
-          </div>
-
-          <h1 className="text-6xl sm:text-8xl md:text-9xl font-extrabold text-[#111111] dark:text-[#F7F7F2] uppercase tracking-tighter leading-[0.88]">
+          <h1 className="text-7xl sm:text-8xl md:text-[150px] font-extrabold text-[#111111] dark:text-[#F7F7F2] uppercase tracking-tighter leading-[0.88]">
             WHO <br />
-            <span className="bg-[#FFD600] text-[#111111] px-4 py-1 border-3 border-[#111111] dark:border-[#F7F7F2] inline-block my-1 rounded-2xl shadow-[8px_8px_0px_var(--shadow)]">
+            <span className="bg-[#FFD600] text-[#111111] px-4 py-1 border-3 border-[#111111] dark:border-[#77756F] inline-block my-1 rounded-2xl shadow-[8px_8px_0_#635BFF] transition-transform hover:rotate-2">
               AM I?
             </span>
           </h1>
 
-          <p className="text-xl sm:text-2xl font-bold text-[#111111] dark:text-[#F7F7F2] leading-relaxed border-l-4 border-[#635BFF] pl-4 py-2 bg-white dark:bg-[#1A1A1A] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl brutal-shadow-sm p-6">
+          <p className="text-xl sm:text-2xl font-bold text-[#111111] dark:text-[#F7F7F2] leading-relaxed bg-paper border-3 border-line rounded-xl brutal-shadow p-6">
             &quot;I&apos;m a Computer Science & Engineering student interested in
             machine learning, data science and building useful software
             systems.&quot;
@@ -45,48 +34,17 @@ export default function AboutPage() {
         </div>
 
         {/* Right Column: Profile Photo Card */}
-        <div className="lg:col-span-5 max-w-md mx-auto lg:max-w-none w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            whileHover={{ y: -3, rotate: 0 }}
-            className="relative bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-4 sm:p-5 brutal-shadow-lg rotate-[-1deg] transition-all"
-          >
-            {/* Top Tape Pin */}
-            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-4 bg-[#FFD600]/80 dark:bg-[#FFD600]/60 border border-[#111111] dark:border-[#F7F7F2] rounded-sm brutal-shadow-sm rotate-[-2deg] z-20" />
-
-            {/* Photo Container */}
-            <div className="w-full aspect-[4/5] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl relative overflow-hidden bg-[#F7F7F2] dark:bg-[#242424] mb-3">
-              <Image
-                src="/partha.jpg"
-                alt="Partha Sarathi Sarkar"
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 400px"
-                className="object-cover object-center rounded-lg"
-              />
-            </div>
-
-            {/* Photo Footer Label */}
-            <div className="flex items-center justify-between pt-1">
-              <span className="font-mono text-xs font-black uppercase text-[#111111] dark:text-[#F7F7F2] tracking-wider">
-                PARTHA S. SARKAR
-              </span>
-              <span className="font-mono text-[10px] font-black bg-[#FFD600] text-[#111111] px-2.5 py-0.5 border border-[#111111] rounded shadow-[1px_1px_0px_#111111] uppercase">
-                THAT&apos;S ME ➔
-              </span>
-            </div>
-          </motion.div>
+        <div className="lg:col-span-5 w-full">
+          <FlipPhoto />
         </div>
       </section>
 
       {/* ================= VISUAL INFORMATION GRID CARDS ================= */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+      <section className="grid grid-cols-1 md:grid-cols-2 bg-line gap-[3px] border-3 border-line rounded-2xl overflow-hidden brutal-shadow-lg">
         {/* CARD 1: EDUCATION */}
-        <div className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md brutal-card-hover flex flex-col justify-between transition-colors">
+        <div className="bg-white dark:bg-[#222222] p-6 md:p-9 flex flex-col justify-between transition-colors">
           <div>
-            <div className="flex items-center justify-between border-b-2 border-[#111111] dark:border-[#F7F7F2] pb-4 mb-4">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] dark:border-[#77756F] pb-4 mb-4">
               <span className="font-mono text-xs font-black uppercase bg-[#FFD600] text-[#111111] px-3 py-1 border border-[#111111] rounded shadow-[2px_2px_0px_var(--shadow)]">
                 BACKGROUND
               </span>
@@ -105,7 +63,7 @@ export default function AboutPage() {
                 <strong className="font-bold text-[#111111] dark:text-[#F7F7F2]">Specialization:</strong> Artificial
                 Intelligence, Machine Learning & Software Engineering
               </p>
-              <p className="text-sm text-[#111111]/75 dark:text-[#F7F7F2]/75 leading-relaxed pt-2 border-t border-[#111111]/20 dark:border-[#F7F7F2]/20">
+              <p className="text-sm text-[#111111]/75 dark:text-[#F7F7F2]/75 leading-relaxed pt-2 border-t border-[#111111]/20 dark:border-[#77756F]/20">
                 Focusing on core computer science foundations, algorithm design, data structures, linear algebra, probability, and modern software development pipelines.
               </p>
             </div>
@@ -116,7 +74,7 @@ export default function AboutPage() {
         </div>
 
         {/* CARD 2: FOCUS AREAS */}
-        <div className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md brutal-card-hover flex flex-col justify-between transition-colors">
+        <div className="bg-[#635BFF] text-white p-6 md:p-9 flex flex-col justify-between transition-colors">
           <div>
             <div className="flex items-center justify-between border-b-2 border-white/30 pb-4 mb-4">
               <span className="font-mono text-xs font-black uppercase bg-[#FFD600] text-[#111111] px-3 py-1 border border-[#111111] rounded shadow-[2px_2px_0px_var(--shadow)]">
@@ -153,7 +111,7 @@ export default function AboutPage() {
         </div>
 
         {/* CARD 3: CURRENTLY LEARNING */}
-        <div className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md brutal-card-hover flex flex-col justify-between transition-colors">
+        <div className="bg-[#FFD600] text-[#111111] p-6 md:p-9 flex flex-col justify-between transition-colors">
           <div>
             <div className="flex items-center justify-between border-b-2 border-[#111111] pb-4 mb-4">
               <span className="font-mono text-xs font-black uppercase bg-white text-[#111111] px-3 py-1 border border-[#111111] rounded shadow-[2px_2px_0px_#111111]">
@@ -192,9 +150,9 @@ export default function AboutPage() {
         </div>
 
         {/* CARD 4: WHAT I LIKE BUILDING */}
-        <div className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md brutal-card-hover flex flex-col justify-between transition-colors">
+        <div className="bg-white dark:bg-[#222222] p-6 md:p-9 flex flex-col justify-between transition-colors">
           <div>
-            <div className="flex items-center justify-between border-b-2 border-[#111111] dark:border-[#F7F7F2] pb-4 mb-4">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] dark:border-[#77756F] pb-4 mb-4">
               <span className="font-mono text-xs font-black uppercase bg-[#635BFF] text-white px-3 py-1 border border-[#111111] rounded shadow-[2px_2px_0px_var(--shadow)]">
                 VISION
               </span>
@@ -208,7 +166,7 @@ export default function AboutPage() {
               Software where intelligent algorithms meet intuitive user interfaces. I enjoy converting complex mathematical models into practical tools that solve real-world problems in agriculture, education, and analytical decision-making.
             </p>
           </div>
-          <div className="mt-4 pt-4 border-t-2 border-[#111111] dark:border-[#F7F7F2]">
+          <div className="mt-4 pt-4 border-t-2 border-[#111111] dark:border-[#77756F]">
             <BrutalButton href="/work" variant="yellow" size="sm" icon>
               CHECK MY PROJECTS
             </BrutalButton>
@@ -243,174 +201,7 @@ export default function AboutPage() {
           badgeColor="purple"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {/* HOBBY 01: WATCHING ANIME */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            whileHover={{ y: -4 }}
-            className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md flex flex-col justify-between transition-all"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b-2 border-[#111111] dark:border-[#F7F7F2] pb-4 mb-4">
-                <span className="font-mono text-xs font-black uppercase bg-[#FFD600] text-[#111111] px-3 py-1 border border-[#111111] rounded shadow-[2px_2px_0px_var(--shadow)]">
-                  ANIME
-                </span>
-                <Tv className="w-6 h-6 text-[#111111] dark:text-[#F7F7F2] stroke-[2.5]" />
-              </div>
-
-              <div className="font-mono text-xs font-bold text-[#635BFF] dark:text-[#FFD600] uppercase mb-1">
-                01 / MEDIA & ART
-              </div>
-              <h3 className="font-black text-2xl md:text-3xl text-[#111111] dark:text-[#F7F7F2] uppercase tracking-tight mb-3">
-                WATCHING ANIME
-              </h3>
-              <p className="text-sm md:text-base font-medium text-[#111111]/80 dark:text-[#F7F7F2]/80 leading-relaxed">
-                I enjoy watching anime and exploring different genres, stories, characters and visual storytelling.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* HOBBY 02: READING NOVELS */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
-            whileHover={{ y: -4 }}
-            className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md flex flex-col justify-between transition-all"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b-2 border-[#111111] dark:border-[#F7F7F2] pb-4 mb-4">
-                <span className="font-mono text-xs font-black uppercase bg-[#FFD600] text-[#111111] px-3 py-1 border border-[#111111] rounded shadow-[2px_2px_0px_var(--shadow)]">
-                  READING
-                </span>
-                <BookOpen className="w-6 h-6 text-[#111111] dark:text-[#F7F7F2] stroke-[2.5]" />
-              </div>
-
-              <div className="font-mono text-xs font-bold text-[#635BFF] dark:text-[#FFD600] uppercase mb-1">
-                02 / LITERATURE & FICTION
-              </div>
-              <h3 className="font-black text-2xl md:text-3xl text-[#111111] dark:text-[#F7F7F2] uppercase tracking-tight mb-3">
-                READING NOVELS
-              </h3>
-              <p className="text-sm md:text-base font-medium text-[#111111]/80 dark:text-[#F7F7F2]/80 leading-relaxed mb-4">
-                I enjoy reading novels and fiction.
-              </p>
-            </div>
-
-            {/* Visual Metric Badge inside Card */}
-            <div className="bg-[#FFD600] text-[#111111] border-2 border-[#111111] rounded-xl p-3.5 brutal-shadow-sm flex items-center gap-3">
-              <span className="font-extrabold text-3xl sm:text-4xl font-mono leading-none">
-                15+
-              </span>
-              <span className="font-mono text-xs font-black uppercase leading-tight">
-                NOVELS READ <br /> THIS YEAR
-              </span>
-            </div>
-          </motion.div>
-
-          {/* HOBBY 03: WATCHING SERIES & MOVIES */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
-            whileHover={{ y: -4 }}
-            className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md flex flex-col justify-between transition-all"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b-2 border-[#111111] dark:border-[#F7F7F2] pb-4 mb-4">
-                <span className="font-mono text-xs font-black uppercase bg-[#635BFF] text-white px-3 py-1 border border-[#111111] rounded shadow-[2px_2px_0px_var(--shadow)]">
-                  SCREEN
-                </span>
-                <Film className="w-6 h-6 text-[#111111] dark:text-[#F7F7F2] stroke-[2.5]" />
-              </div>
-
-              <div className="font-mono text-xs font-bold text-[#635BFF] dark:text-[#FFD600] uppercase mb-1">
-                03 / CINEMA & DRAMA
-              </div>
-              <h3 className="font-black text-2xl md:text-3xl text-[#111111] dark:text-[#F7F7F2] uppercase tracking-tight mb-3">
-                WATCHING SERIES & MOVIES
-              </h3>
-              <p className="text-sm md:text-base font-medium text-[#111111]/80 dark:text-[#F7F7F2]/80 leading-relaxed">
-                I enjoy watching series and movies, especially when the storytelling, characters or ideas give me something interesting to think about.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* HOBBY 04: RESEARCHING RANDOM THINGS */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
-            whileHover={{ y: -4 }}
-            className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md flex flex-col justify-between transition-all"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b-2 border-[#111111] dark:border-[#F7F7F2] pb-4 mb-4">
-                <span className="font-mono text-xs font-black uppercase bg-[#FFD600] text-[#111111] px-3 py-1 border border-[#111111] rounded shadow-[2px_2px_0px_var(--shadow)]">
-                  CURIOSITY
-                </span>
-                <Search className="w-6 h-6 text-[#111111] dark:text-[#F7F7F2] stroke-[2.5]" />
-              </div>
-
-              <div className="font-mono text-xs font-bold text-[#635BFF] dark:text-[#FFD600] uppercase mb-1">
-                04 / DEEP DIVES
-              </div>
-              <h3 className="font-black text-2xl md:text-3xl text-[#111111] dark:text-[#F7F7F2] uppercase tracking-tight mb-3">
-                RESEARCHING RANDOM THINGS
-              </h3>
-              <p className="text-sm md:text-base font-medium text-[#111111]/80 dark:text-[#F7F7F2]/80 leading-relaxed mb-3">
-                I have a habit of researching things that catch my attention — driven by curiosity and continuous learning across diverse domains.
-              </p>
-            </div>
-
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-black bg-[#F7F7F2] dark:bg-[#242424] text-[#111111] dark:text-[#F7F7F2] px-3 py-1.5 border border-[#111111] dark:border-[#F7F7F2] rounded-lg w-fit">
-              <span className="text-[#635BFF] dark:text-[#FFD600]">TOPICS:</span>
-              <span>TECH + NON-TECH</span>
-            </div>
-          </motion.div>
-
-          {/* HOBBY 05: PHILOSOPHY & PSYCHOLOGY (FULL WIDTH FEATURE CARD) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.4, delay: 0.25, ease: "easeOut" }}
-            whileHover={{ y: -4 }}
-            className="md:col-span-2 bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md flex flex-col justify-between transition-all"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b-2 border-white/30 pb-4 mb-4">
-                <span className="font-mono text-xs font-black uppercase bg-[#FFD600] text-[#111111] px-3 py-1 border border-[#111111] rounded shadow-[2px_2px_0px_var(--shadow)]">
-                  MIND / MEANING
-                </span>
-                <Compass className="w-6 h-6 text-white stroke-[2.5]" />
-              </div>
-
-              <div className="font-mono text-xs font-bold text-[#FFD600] uppercase mb-1">
-                05 / HUMAN BEHAVIOR & THOUGHT
-              </div>
-              <h3 className="font-black text-2xl md:text-3xl text-white uppercase tracking-tight mb-3">
-                PHILOSOPHY & PSYCHOLOGY
-              </h3>
-              <p className="text-sm md:text-base font-bold text-white/95 leading-relaxed max-w-3xl mb-4">
-                I have a strong interest in philosophy and psychology. I enjoy exploring fundamental questions around human behavior, thought, consciousness, relationships, meaning, and how people perceive the world.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-white/20 font-mono text-xs font-extrabold text-white/90">
-              <span className="px-2.5 py-1 bg-white/10 rounded border border-white/20">HUMAN BEHAVIOR</span>
-              <span className="px-2.5 py-1 bg-white/10 rounded border border-white/20">CONSCIOUSNESS</span>
-              <span className="px-2.5 py-1 bg-white/10 rounded border border-white/20">RELATIONSHIPS</span>
-              <span className="px-2.5 py-1 bg-white/10 rounded border border-white/20">PERCEPTION</span>
-            </div>
-          </motion.div>
-        </div>
+        <HobbyTV />
       </section>
     </div>
   );

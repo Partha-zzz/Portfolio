@@ -1,10 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import SectionHeading from "@/components/SectionHeading";
-import BrutalButton from "@/components/BrutalButton";
+import SectionHeading from "../../components/SectionHeading";
+import BrutalButton from "../../components/BrutalButton";
+import CopyEmail from "../../components/CopyEmail";
+import Postcard from "../../components/Postcard";
 import { Mail, CheckCircle2 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/Icons";
+import { GithubIcon, LinkedinIcon } from "../../components/Icons";
+
+const TOPICS = ["ML project", "Data analysis", "Web app", "Hackathon team", "Just saying hi"];
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -57,7 +61,6 @@ export default function ContactPage() {
 
       if (response.ok) {
         setSubmitted(true);
-        setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         const data = await response.json().catch(() => ({}));
         if (data && data.errors && Array.isArray(data.errors)) {
@@ -85,8 +88,10 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Contact Information & Channels (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md space-y-6 transition-colors">
+        <div className="lg:col-span-5 space-y-8">
+          <Postcard name={formData.name} subject={formData.subject} message={formData.message} sent={submitted} />
+
+          <div className="bg-[#635BFF] text-white border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-8 brutal-shadow-md space-y-6 transition-colors">
             <h3 className="font-extrabold text-3xl uppercase tracking-tight">
               DIRECT CHANNELS
             </h3>
@@ -96,12 +101,14 @@ export default function ContactPage() {
             </p>
 
             <div className="space-y-4 pt-2">
+              <CopyEmail className="!text-sm" />
+
               <a
                 href="mailto:atomic.here007@gmail.com"
                 className="flex items-center gap-4 bg-white text-[#111111] p-4 border-2 border-[#111111] rounded-xl brutal-shadow-sm font-mono font-bold text-sm hover:bg-[#FFD600] transition-colors"
               >
                 <Mail className="w-5 h-5 text-[#635BFF] stroke-[2.5]" />
-                <span>atomic.here007@gmail.com</span>
+                <span>open your mail app</span>
               </a>
 
               <a
@@ -126,7 +133,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 brutal-shadow-md">
+          <div className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 brutal-shadow-md">
             <span className="font-mono text-xs font-black uppercase bg-white text-[#111111] px-2.5 py-1 border border-[#111111] rounded shadow-[2px_2px_0px_#111111] block mb-2 w-fit">
               RESPONSE TIME
             </span>
@@ -138,15 +145,15 @@ export default function ContactPage() {
 
         {/* Contact Form (7 cols) */}
         <div className="lg:col-span-7">
-          <div className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-10 brutal-shadow-lg transition-colors">
-            <h3 className="font-black text-2xl md:text-3xl text-[#111111] dark:text-[#F7F7F2] uppercase tracking-tight mb-6 pb-3 border-b-3 border-[#111111] dark:border-[#F7F7F2]">
+          <div className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-10 brutal-shadow-lg transition-colors">
+            <h3 className="font-black text-2xl md:text-3xl text-[#111111] dark:text-[#F7F7F2] uppercase tracking-tight mb-6 pb-3 border-b-3 border-[#111111] dark:border-[#77756F]">
               SEND A DIRECT MESSAGE
             </h3>
 
             {submitted ? (
               <div
                 aria-live="polite"
-                className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-8 text-center brutal-shadow-md space-y-4"
+                className="bg-[#FFD600] text-[#111111] border-3 border-[#111111] dark:border-[#77756F] rounded-xl p-8 text-center brutal-shadow-md space-y-4"
               >
                 <CheckCircle2 className="w-12 h-12 text-[#111111] mx-auto stroke-[2.5]" />
                 <h4 className="font-black text-3xl uppercase">
@@ -161,6 +168,7 @@ export default function ContactPage() {
                 <button
                   onClick={() => {
                     setSubmitted(false);
+                    setFormData({ name: "", email: "", subject: "", message: "" });
                     setErrorMsg(null);
                   }}
                   className="mt-4 font-mono text-xs font-black bg-white text-[#111111] px-4 py-2 border-2 border-[#111111] rounded-lg brutal-shadow-sm hover:bg-[#635BFF] hover:text-white transition-colors"
@@ -206,7 +214,7 @@ export default function ContactPage() {
                         setFormData({ ...formData, name: e.target.value })
                       }
                       disabled={isSubmitting}
-                      className="w-full bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-3.5 font-mono text-sm font-bold text-[#111111] dark:text-[#F7F7F2] focus:outline-none focus:ring-2 focus:ring-[#635BFF] disabled:opacity-50"
+                      className="w-full bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-3.5 font-mono text-sm font-bold text-[#111111] dark:text-[#F7F7F2] focus:outline-none focus:ring-2 focus:ring-[#635BFF] disabled:opacity-50"
                     />
                   </div>
 
@@ -228,7 +236,7 @@ export default function ContactPage() {
                         setFormData({ ...formData, email: e.target.value })
                       }
                       disabled={isSubmitting}
-                      className="w-full bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-3.5 font-mono text-sm font-bold text-[#111111] dark:text-[#F7F7F2] focus:outline-none focus:ring-2 focus:ring-[#635BFF] disabled:opacity-50"
+                      className="w-full bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-3.5 font-mono text-sm font-bold text-[#111111] dark:text-[#F7F7F2] focus:outline-none focus:ring-2 focus:ring-[#635BFF] disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -240,6 +248,20 @@ export default function ContactPage() {
                   >
                     SUBJECT / PROJECT TYPE &gt;
                   </label>
+                  <div role="group" aria-label="Quick subjects" className="flex flex-wrap gap-2 mb-3">
+                    {TOPICS.map((topic) => (
+                      <button
+                        key={topic}
+                        type="button"
+                        aria-pressed={formData.subject === topic}
+                        onClick={() => setFormData({ ...formData, subject: formData.subject === topic ? "" : topic })}
+                        disabled={isSubmitting}
+                        className={`font-mono text-xs font-bold px-3 py-1.5 border-2 border-line rounded-lg transition-all ${formData.subject === topic ? "bg-sun text-ink translate-x-[2px] translate-y-[2px]" : "bg-subtle text-fg brutal-shadow-sm hover:bg-[#FFD600] hover:text-ink"}`}
+                      >
+                        {topic}
+                      </button>
+                    ))}
+                  </div>
                   <input
                     id="contact-subject"
                     name="subject"
@@ -250,7 +272,7 @@ export default function ContactPage() {
                       setFormData({ ...formData, subject: e.target.value })
                     }
                     disabled={isSubmitting}
-                    className="w-full bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-3.5 font-mono text-sm font-bold text-[#111111] dark:text-[#F7F7F2] focus:outline-none focus:ring-2 focus:ring-[#635BFF] disabled:opacity-50"
+                    className="w-full bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-3.5 font-mono text-sm font-bold text-[#111111] dark:text-[#F7F7F2] focus:outline-none focus:ring-2 focus:ring-[#635BFF] disabled:opacity-50"
                   />
                 </div>
 
@@ -272,7 +294,7 @@ export default function ContactPage() {
                       setFormData({ ...formData, message: e.target.value })
                     }
                     disabled={isSubmitting}
-                    className="w-full bg-[#F7F7F2] dark:bg-[#242424] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl p-3.5 font-mono text-sm font-bold text-[#111111] dark:text-[#F7F7F2] focus:outline-none focus:ring-2 focus:ring-[#635BFF] disabled:opacity-50"
+                    className="w-full bg-[#F7F7F2] dark:bg-[#272727] border-2 border-[#111111] dark:border-[#77756F] rounded-xl p-3.5 font-mono text-sm font-bold text-[#111111] dark:text-[#F7F7F2] focus:outline-none focus:ring-2 focus:ring-[#635BFF] disabled:opacity-50"
                   />
                 </div>
 

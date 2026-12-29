@@ -10,6 +10,8 @@ interface SectionHeadingProps {
   badge?: string;
   badgeColor?: "yellow" | "purple" | "black" | "white";
   className?: string;
+  /** Set when the heading sits on a coloured band instead of the page background. */
+  tone?: "page" | "grape" | "sun";
 }
 
 export default function SectionHeading({
@@ -19,7 +21,15 @@ export default function SectionHeading({
   badge,
   badgeColor = "yellow",
   className = "",
+  tone = "page",
 }: SectionHeadingProps) {
+  const titleColor = { page: "text-fg", grape: "text-white", sun: "text-[#111111]" }[tone];
+  const subtitleColor = {
+    page: "text-mute border-[#FFD600] dark:border-[#E8C400]",
+    grape: "text-white border-[#FFD600]",
+    sun: "text-[#111111] border-[#111111]",
+  }[tone];
+
   const badgeBg = {
     yellow: "bg-[#FFD600] dark:bg-[#E8C400] text-[#111111]",
     purple: "bg-[#635BFF] dark:bg-[#6259D6] text-white",
@@ -88,7 +98,7 @@ export default function SectionHeading({
       <div className="overflow-hidden py-1">
         <motion.h2
           variants={textVariants}
-          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold text-[#111111] dark:text-[#E8E6DF] uppercase tracking-tight leading-[0.95]"
+          className={`text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold uppercase tracking-tight leading-[0.95] text-balance ${titleColor}`}
         >
           {title}
         </motion.h2>
@@ -97,7 +107,7 @@ export default function SectionHeading({
       {subtitle && (
         <motion.p
           variants={textVariants}
-          className="mt-4 text-base sm:text-lg md:text-xl font-medium text-[#111111]/85 dark:text-[#B8B6AE] max-w-2xl border-l-4 border-[#FFD600] dark:border-[#E8C400] pl-4 py-1"
+          className={`mt-4 text-base sm:text-lg md:text-xl font-medium max-w-2xl border-l-4 pl-4 py-1 ${subtitleColor}`}
         >
           {subtitle}
         </motion.p>

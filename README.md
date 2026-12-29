@@ -2,10 +2,10 @@
 
 A high-impact, neo-brutalist personal portfolio website built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. Showcasing projects, intelligent machine learning systems, data science experiments, verified credentials, and software capabilities.
 
-![Next.js](https://img.shields.io/badge/Next.js-15.0-black?style=for-the-badge&logo=next.js)
+![Next.js](https://img.shields.io/badge/Next.js-16.3-black?style=for-the-badge&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.0-635BFF?style=for-the-badge&logo=framer)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-13-635BFF?style=for-the-badge&logo=framer)
 
 ---
 
@@ -22,14 +22,14 @@ A high-impact, neo-brutalist personal portfolio website built with **Next.js (Ap
 ## 🚀 Key Pages & Architecture
 
 ### 1. Summary / Home (`/`)
-- **Hero Section**: Scroll-triggered parallax text deconstruction, CSE × AI/ML badge, and custom neo-brutalist hero illustration.
-- **Metrics Strip**: Key telemetry statistics (Projects Completed, Verified Certifications, Active Experiments, ML Pipelines Trained).
-- **Selected Work Preview**: Curated preview of top featured engineering projects.
-- **Technical Workflow**: Step-by-step visualization from raw data extraction → model training → product deployment.
-- **Skills & Tooling**: Grouped capability cards covering Machine Learning, Data Science, Frontend Web, Vibe Coding / AI-assisted workflows, and Tools & Infrastructure.
-- **Featured Credentials**: Preview of top verified certifications.
-- **The Lab Preview**: Concise 3-card preview of active experiments and prototypes.
-- **Build Log & Contact CTA**: Interactive project timeline and terminal message section.
+- **Hero**: A small neural network that trains live in the browser; click the grid to add points.
+- **Selected Work**: Project folders that stack while scrolling, each with its own SVG artwork.
+- **Technical Workflow**: A runnable pipeline machine, from data to model to product.
+- **Skills**: A clickable keyboard that shows where each skill was used.
+- **Featured Credentials**: A deck of certificates you can throw aside, with a full-size viewer.
+- **The Lab Preview**: Expandable strips for active experiments.
+- **Build Log & Contact CTA**: A receipt printer for project milestones.
+- **Search palette**: `Ctrl+K` or `/` from any page.
 
 ### 2. Selected Work (`/work`)
 - Detailed project gallery with search and category filtering.
@@ -57,7 +57,7 @@ A high-impact, neo-brutalist personal portfolio website built with **Next.js (Ap
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router, Server & Client Components)
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router, Server & Client Components)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) & Custom CSS Variables
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
@@ -70,7 +70,7 @@ A high-impact, neo-brutalist personal portfolio website built with **Next.js (Ap
 
 ### Prerequisites
 
-- **Node.js**: v18.0.0 or higher
+- **Node.js**: v20.9.0 or higher
 - **npm**: v9.0.0 or higher
 
 ### Installation
@@ -89,7 +89,7 @@ A high-impact, neo-brutalist personal portfolio website built with **Next.js (Ap
 3. **Configure Environment Variables**:
    Create a `.env.local` file in the root directory:
    ```env
-   NEXT_PUBLIC_FORMSPREE_KEY=your_formspree_form_id
+   NEXT_PUBLIC_FORMSPREE_ENDPOINT=your_formspree_endpoint
    ```
 
 4. **Run the Development Server**:
@@ -114,7 +114,9 @@ Portfolio/
 ├── src/
 │   ├── app/               # Next.js App Router pages (about, work, lab, certifications, contact)
 │   ├── components/        # Reusable Neo-Brutalist UI components
+│   ├── lib/               # The tiny neural network behind the hero
 │   └── data/              # Typed datasets (projects, lab items, skills, credentials, build logs)
+├── version-1/             # The previous version of this portfolio, kept as a backup
 ├── .env.example           # Example environment variables file
 ├── README.md              # Project documentation
 └── package.json           # Dependencies and scripts

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { SkillGroup } from "@/data/skills";
+import { SkillGroup } from "../data/skills";
 
 interface SkillCardProps {
   group: SkillGroup;

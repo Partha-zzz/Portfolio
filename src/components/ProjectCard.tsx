@@ -3,149 +3,85 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
-import { GithubIcon } from "@/components/Icons";
-import { Project } from "@/data/projects";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { ExternalLink, Trophy } from "lucide-react";
+import { Project } from "../data/projects";
+import Artwork from "./Artwork";
 import BrutalButton from "./BrutalButton";
-import { motion } from "framer-motion";
+import { GithubIcon } from "./Icons";
 
-interface ProjectCardProps {
-  project: Project;
-}
+const SPRING = { stiffness: 260, damping: 20 };
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project }: { project: Project }) {
+  const rotateX = useSpring(useMotionValue(0), SPRING);
+  const rotateY = useSpring(useMotionValue(0), SPRING);
+
+  // The card tips toward the pointer, like a board resting on a pin.
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    rotateY.set(((e.clientX - r.left) / r.width - 0.5) * 7);
+    rotateX.set(((e.clientY - r.top) / r.height - 0.5) * -5);
+  };
+  const reset = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      whileHover={{ y: -4 }}
-      className="group relative bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-8 brutal-shadow-md hover:shadow-[10px_10px_0px_var(--shadow)] flex flex-col justify-between overflow-hidden transition-all duration-200 w-full"
+    <motion.article
+      onPointerMove={onPointerMove}
+      onPointerLeave={reset}
+      style={{ rotateX, rotateY, transformPerspective: 1100 }}
+      className="group bg-paper border-3 border-line rounded-2xl brutal-shadow-md hover:shadow-[12px_12px_0_var(--shadow)] transition-shadow flex flex-col overflow-hidden h-full"
     >
-      {/* Top Banner & Number */}
-      <div>
-        <div className="flex items-center justify-between gap-4 mb-4">
-          <span className="font-mono text-xs md:text-sm font-black uppercase tracking-widest px-3 py-1 border-2 border-[#111111] dark:border-[#77756F] rounded-md bg-[#FFD600] dark:bg-[#E8C400] text-[#111111] brutal-shadow-sm">
-            {project.category}
-          </span>
-          <span className="font-mono text-xl md:text-2xl font-black text-[#111111]/40 dark:text-[#E8E6DF]/40 group-hover:text-[#635BFF] dark:group-hover:text-[#E8C400] transition-colors">
-            /{project.number}
-          </span>
+      <Link href={`/projects/${project.slug}`} data-cursor="OPEN CASE" aria-hidden="true" tabIndex={-1} className="relative block aspect-[16/9] border-b-3 border-line overflow-hidden">
+        {project.image ? (
+          <Image src={project.image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+        ) : (
+          <Artwork slug={project.slug} />
+        )}
+        <span className="absolute top-3 left-3 font-mono text-[11px] font-bold bg-white text-ink px-2.5 py-1 border-2 border-ink rounded">{project.category}</span>
+      </Link>
+
+      <div className="flex-1 p-6 md:p-7 flex flex-col gap-5">
+        <div className="space-y-3">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-fg uppercase tracking-tight leading-[1.02] text-balance">
+            <Link href={`/projects/${project.slug}`} className="hover:underline decoration-[#FFD600] decoration-4 underline-offset-4">{project.title}</Link>
+          </h3>
+          <p className="font-medium text-mute leading-relaxed">{project.description}</p>
         </div>
 
-        {/* Thumbnail Visual Container */}
-        <Link
-          href={`/projects/${project.slug}`}
-          className="block w-full aspect-[16/9] mb-6 border-3 border-[#111111] dark:border-[#77756F] rounded-xl relative overflow-hidden flex items-center justify-center p-6 transition-transform duration-300 group-hover:scale-[1.01]"
-          style={{ backgroundColor: project.imageBg }}
-        >
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <>
-              {/* Geometric Pattern Overlay */}
-              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#111111_2px,transparent_2px)] [background-size:16px_16px]" />
-
-              <div className="relative z-10 text-center">
-                <span className="font-black text-2xl sm:text-3xl md:text-4xl tracking-tighter text-[#111111] bg-white px-4 py-2 border-3 border-[#111111] rounded-lg brutal-shadow-sm inline-block uppercase">
-                  {project.title}
-                </span>
-              </div>
-            </>
-          )}
-
-          <div className="absolute bottom-3 right-3 z-10 font-mono text-xs font-bold bg-[#111111] text-white px-2.5 py-1 rounded border border-[#111111]">
-            CASE STUDY ➔
-          </div>
-        </Link>
-
-        {/* Title & Short Description */}
-        <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111111] dark:text-[#E8E6DF] uppercase tracking-tight mb-3 group-hover:text-[#635BFF] dark:group-hover:text-[#E8C400] transition-colors">
-          <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-        </h3>
-        <p className="text-sm sm:text-base font-medium text-[#111111]/80 dark:text-[#B8B6AE] leading-relaxed mb-6">
-          {project.description}
-        </p>
-      </div>
-
-      {/* Tech Tags & Links */}
-      <div>
-        {/* Prominent Achievement Badge if awarded */}
         {project.achievementBadge && (
-          <div className="mb-4 bg-[#FFD600] dark:bg-[#E8C400] text-[#111111] border-2 border-[#111111] rounded-xl p-3 brutal-shadow-sm flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xl shrink-0">🏆</span>
-              <div>
-                <span className="block font-mono text-[10px] font-black uppercase tracking-wider text-[#111111]/80">
-                  {project.achievementBadge.event}
-                </span>
-                <span className="font-mono text-xs sm:text-sm font-black uppercase text-[#111111] tracking-tight">
-                  {project.achievementBadge.award}
-                </span>
-              </div>
+          <div className="bg-sun text-ink border-2 border-line rounded-xl p-3 flex items-center gap-3 font-mono">
+            <Trophy className="w-6 h-6 stroke-[2.5] shrink-0" aria-hidden="true" />
+            <div>
+              <span className="block text-[11px] font-bold">{project.achievementBadge.event}</span>
+              <span className="block text-sm font-bold">{project.achievementBadge.award}</span>
             </div>
-            <span className="font-mono text-[9px] font-black px-2 py-0.5 bg-[#111111] text-[#FFD600] rounded uppercase shrink-0">
-              TEAM AWARD
-            </span>
           </div>
         )}
 
-        <div className="flex flex-wrap gap-2 mb-6">
+        <ul className="flex flex-wrap gap-2 mt-auto">
           {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="font-mono text-xs font-bold bg-[#F7F7F2] dark:bg-[#272727] text-[#111111] dark:text-[#E8E6DF] px-2.5 py-1 border border-[#111111] dark:border-[#77756F] rounded shadow-[2px_2px_0px_var(--shadow-color)]"
-            >
-              #{tech}
-            </span>
+            <li key={tech} className="font-mono text-xs font-bold bg-subtle text-fg px-2.5 py-1 border-2 border-line rounded">{tech}</li>
           ))}
-        </div>
+        </ul>
 
-        <div className="pt-4 border-t-2 border-[#111111] dark:border-[#77756F] flex flex-wrap items-center justify-between gap-3">
-          <BrutalButton
-            href={`/projects/${project.slug}`}
-            variant="yellow"
-            size="sm"
-            icon
-          >
-            VIEW CASE STUDY
-          </BrutalButton>
-
-          <div className="flex items-center gap-2">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 border-2 border-[#111111] dark:border-[#77756F] bg-white dark:bg-[#272727] text-[#111111] dark:text-[#E8E6DF] hover:bg-[#635BFF] hover:text-white dark:hover:bg-[#E8C400] dark:hover:text-[#111111] rounded-lg brutal-shadow-sm transition-colors"
-                aria-label={`GitHub Repository for ${project.title}`}
-              >
-                <GithubIcon className="w-5 h-5" />
-              </a>
-            )}
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 border-2 border-[#111111] dark:border-[#F7F7F2] bg-[#FFD600] hover:bg-[#ffe033] text-[#111111] rounded-lg brutal-shadow-sm transition-colors flex items-center gap-1.5 font-mono text-xs font-black uppercase px-3"
-                aria-label={`Visit live website for ${project.title}`}
-                title="Visit Live Website"
-              >
-                <span>VISIT LIVE</span>
-                <ExternalLink className="w-4 h-4 stroke-[2.5]" />
-              </a>
-            )}
-          </div>
+        <div className="pt-5 border-t-3 border-line flex flex-wrap items-center gap-3">
+          <BrutalButton href={`/projects/${project.slug}`} variant="yellow" size="sm" icon>CASE STUDY</BrutalButton>
+          {project.demo && (
+            <BrutalButton href={project.demo} variant="purple" size="sm" external>
+              <span className="flex items-center gap-1.5">LIVE <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" /></span>
+            </BrutalButton>
+          )}
+          {project.github && (
+            <BrutalButton href={project.github} variant="white" size="sm" external>
+              <span className="flex items-center gap-1.5">CODE <GithubIcon className="w-3.5 h-3.5" /></span>
+            </BrutalButton>
+          )}
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }

@@ -2,9 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { LabItem } from "@/data/lab";
+import { LabItem } from "../data/lab";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import Artwork from "./Artwork";
 
 interface LabCardProps {
   item: LabItem;
@@ -140,8 +141,12 @@ export default function LabCard({ item }: LabCardProps) {
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
-      className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-7 brutal-shadow-md hover:shadow-[12px_12px_0px_var(--shadow)] flex flex-col justify-between h-full transition-all group"
+      className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl brutal-shadow-md hover:shadow-[12px_12px_0px_var(--shadow)] flex flex-col h-full overflow-hidden transition-shadow group"
     >
+      <Link href={`/lab/${item.slug || item.id}`} data-cursor="OPEN" aria-hidden="true" tabIndex={-1} className="relative block aspect-[16/8] border-b-3 border-line overflow-hidden">
+        <Artwork slug={item.slug || item.id} />
+      </Link>
+      <div className="flex-1 flex flex-col justify-between p-6 md:p-7">
       <div className="space-y-4">
         {/* Header: /EXP-XX & Status Badge */}
         <div className="flex items-center justify-between gap-2">
@@ -201,6 +206,7 @@ export default function LabCard({ item }: LabCardProps) {
             <ArrowRight className="w-4 h-4 stroke-[3] group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
+      </div>
       </div>
     </motion.div>
   );

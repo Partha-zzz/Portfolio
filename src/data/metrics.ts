@@ -1,3 +1,7 @@
+import { CREDENTIALS } from "./credentials";
+import { LAB_ITEMS } from "./lab";
+import { PROJECTS } from "./projects";
+
 export interface MetricItem {
   id: string;
   metricNumber: string;
@@ -31,8 +35,8 @@ export const METRICS: MetricItem[] = [
     id: "credentials-achievements",
     metricNumber: "METRIC 03",
     label: "CREDENTIALS & ACHIEVEMENTS",
-    value: "15",
-    numericValue: 15,
+    value: String(CREDENTIALS.length),
+    numericValue: CREDENTIALS.length,
     colorVariant: "white",
     accentCorner: true,
   },
@@ -40,8 +44,8 @@ export const METRICS: MetricItem[] = [
     id: "projects-experiments",
     metricNumber: "METRIC 04",
     label: "PROJECTS & EXPERIMENTS",
-    value: "10",
-    numericValue: 10,
+    value: String(PROJECTS.length + LAB_ITEMS.length),
+    numericValue: PROJECTS.length + LAB_ITEMS.length,
     colorVariant: "white",
     accentCorner: true,
   },

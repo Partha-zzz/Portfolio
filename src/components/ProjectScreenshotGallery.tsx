@@ -48,12 +48,12 @@ export default function ProjectScreenshotGallery({ screenshots }: ProjectScreens
             transition={{ duration: 0.35, delay: idx * 0.08 }}
             whileHover={{ y: -4 }}
             onClick={() => setActiveIndex(idx)}
-            className="group cursor-pointer bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-4 sm:p-5 brutal-shadow-md hover:shadow-[8px_8px_0px_var(--shadow)] transition-all flex flex-col justify-between"
+            className="group cursor-pointer bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-4 sm:p-5 brutal-shadow-md hover:shadow-[8px_8px_0px_var(--shadow)] transition-all flex flex-col justify-between"
           >
             {/* Header info */}
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="font-mono text-xs font-black px-2.5 py-0.5 bg-[#FFD600] text-[#111111] border border-[#111111] rounded">
-                0{idx + 1} // VIEW
+                0{idx + 1} {"// VIEW"}
               </span>
               <span className="font-mono text-[11px] font-bold text-[#111111]/70 dark:text-[#F7F7F2]/70 flex items-center gap-1">
                 <Maximize2 className="w-3.5 h-3.5" />
@@ -62,7 +62,7 @@ export default function ProjectScreenshotGallery({ screenshots }: ProjectScreens
             </div>
 
             {/* Image Preview Frame */}
-            <div className="w-full aspect-[16/9] border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl relative overflow-hidden bg-[#0A0A0E] mb-3">
+            <div className="w-full aspect-[16/9] border-2 border-[#111111] dark:border-[#77756F] rounded-xl relative overflow-hidden bg-[#0A0A0E] mb-3">
               <Image
                 src={shot.src}
                 alt={shot.title}
@@ -109,10 +109,10 @@ export default function ProjectScreenshotGallery({ screenshots }: ProjectScreens
               initial={{ opacity: 0, scale: 0.94, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 15 }}
-              className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#1A1A1A] border-4 border-[#111111] dark:border-[#F7F7F2] rounded-3xl p-5 sm:p-7 brutal-shadow-lg z-10 space-y-4 text-[#111111] dark:text-[#F7F7F2]"
+              className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#222222] border-4 border-[#111111] dark:border-[#77756F] rounded-3xl p-5 sm:p-7 brutal-shadow-lg z-10 space-y-4 text-[#111111] dark:text-[#F7F7F2]"
             >
               {/* Modal Top Bar */}
-              <div className="flex items-center justify-between gap-4 border-b-2 border-[#111111]/15 dark:border-[#F7F7F2]/20 pb-3">
+              <div className="flex items-center justify-between gap-4 border-b-2 border-[#111111]/15 dark:border-[#77756F]/20 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-black px-3 py-1 bg-[#FFD600] text-[#111111] border border-[#111111] rounded uppercase">
                     SCREENSHOT {activeIndex + 1} / {screenshots.length}
@@ -134,7 +134,7 @@ export default function ProjectScreenshotGallery({ screenshots }: ProjectScreens
               </div>
 
               {/* Main Image Container */}
-              <div className="relative w-full h-[50vh] sm:h-[62vh] max-h-[580px] bg-[#0A0A0E] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl overflow-hidden flex items-center justify-center p-2">
+              <div className="relative w-full h-[50vh] sm:h-[62vh] max-h-[580px] bg-[#0A0A0E] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl overflow-hidden flex items-center justify-center p-2">
                 <Image
                   src={screenshots[activeIndex].src}
                   alt={screenshots[activeIndex].title}

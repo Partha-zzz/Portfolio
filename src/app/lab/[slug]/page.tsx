@@ -2,10 +2,10 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { notFound, useParams } from "next/navigation";
-import { LAB_ITEMS } from "@/data/lab";
+import { useParams } from "next/navigation";
+import { LAB_ITEMS } from "../../../data/lab";
 import { ArrowLeft, Code2, ChevronDown, ChevronUp } from "lucide-react";
-import { GithubIcon } from "@/components/Icons";
+import { GithubIcon } from "../../../components/Icons";
 import { motion } from "framer-motion";
 
 export default function LabDetailPage() {

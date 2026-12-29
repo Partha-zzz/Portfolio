@@ -73,8 +73,8 @@ export default function InteractiveMLPipeline() {
   const activeStage = STAGES.find((s) => s.id === activeStageId) || STAGES[0];
 
   return (
-    <div className="bg-white dark:bg-[#1A1A1A] border-3 border-[#111111] dark:border-[#F7F7F2] rounded-2xl p-6 md:p-8 brutal-shadow-md my-8 transition-colors">
-      <div className="flex items-center justify-between border-b-2 border-[#111111] dark:border-[#F7F7F2] pb-4 mb-6">
+    <div className="bg-white dark:bg-[#222222] border-3 border-[#111111] dark:border-[#77756F] rounded-2xl p-6 md:p-8 brutal-shadow-md my-8 transition-colors">
+      <div className="flex items-center justify-between border-b-2 border-[#111111] dark:border-[#77756F] pb-4 mb-6">
         <span className="font-mono text-xs font-black uppercase bg-[#FFD600] text-[#111111] px-3 py-1 border-2 border-[#111111] rounded brutal-shadow-sm">
           INTERACTIVE ML ENGINE ⚡
         </span>
@@ -91,10 +91,10 @@ export default function InteractiveMLPipeline() {
             <button
               key={stage.id}
               onClick={() => setActiveStageId(stage.id)}
-              className={`p-3.5 border-2 border-[#111111] dark:border-[#F7F7F2] rounded-xl font-mono text-xs font-black text-left flex flex-col justify-between gap-2 transition-all brutal-shadow-sm ${
+              className={`p-3.5 border-2 border-[#111111] dark:border-[#77756F] rounded-xl font-mono text-xs font-black text-left flex flex-col justify-between gap-2 transition-all brutal-shadow-sm ${
                 isActive
                   ? stage.accentColor + " translate-x-[2px] translate-y-[2px]"
-                  : "bg-[#F7F7F2] dark:bg-[#242424] text-[#111111] dark:text-[#F7F7F2] hover:bg-white dark:hover:bg-[#303030]"
+                  : "bg-[#F7F7F2] dark:bg-[#272727] text-[#111111] dark:text-[#F7F7F2] hover:bg-white dark:hover:bg-[#303030]"
               }`}
             >
               <div className="flex items-center justify-between w-full">

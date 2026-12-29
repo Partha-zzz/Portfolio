@@ -1,98 +1,59 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion, useScroll } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 const SECTIONS = [
-  { id: "work", label: "01 WORK", number: "01" },
-  { id: "workflow", label: "02 WORKFLOW", number: "02" },
-  { id: "skills", label: "03 SKILLS", number: "03" },
-  { id: "credentials", label: "04 CREDENTIALS", number: "04" },
-  { id: "lab", label: "05 THE LAB", number: "05" },
-  { id: "timeline", label: "06 BUILD LOG", number: "06" },
-  { id: "contact", label: "07 CONTACT", number: "07" },
+  { id: "work", label: "Work" },
+  { id: "workflow", label: "Workflow" },
+  { id: "skills", label: "Skills" },
+  { id: "credentials", label: "Credentials" },
+  { id: "lab", label: "The Lab" },
+  { id: "timeline", label: "Build log" },
+  { id: "contact", label: "Contact" },
 ];
 
+/** Slim section markers in the page gutter. Labels only appear on hover, so nothing is covered. */
 export default function ScrollProgress() {
   const pathname = usePathname();
-  const { scrollYProgress } = useScroll();
-  const [activeSection, setActiveSection] = useState("");
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1280px) and (pointer: fine)");
-    setIsDesktop(media.matches);
-
-    const handleResize = () => setIsDesktop(media.matches);
-    media.addEventListener("change", handleResize);
-
+    if (pathname !== "/") return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+          if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      {
-        threshold: 0.15,
-        rootMargin: "-10% 0px -35% 0px",
-      }
+      { rootMargin: "-45% 0px -50% 0px" }
     );
-
     SECTIONS.forEach((s) => {
       const el = document.getElementById(s.id);
       if (el) observer.observe(el);
     });
+    return () => observer.disconnect();
+  }, [pathname]);
 
-    return () => {
-      media.removeEventListener("change", handleResize);
-      observer.disconnect();
-    };
-  }, []);
-
-  if (pathname !== "/" || !isDesktop) return null;
-
-  const scrollTo = (id: string) => {
-    setActiveSection(id);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  if (pathname !== "/") return null;
 
   return (
-    <div
-      aria-label="Section navigation indicator"
-      className="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-2 font-mono text-[11px] font-bold"
-    >
-      {/* Scroll Bar Line */}
-      <div className="absolute right-0 top-0 bottom-0 w-1 bg-[#111111]/20 dark:bg-[#F7F7F2]/20 rounded-full overflow-hidden">
-        <motion.div
-          className="w-full bg-[#FFD600]"
-          style={{ scaleY: scrollYProgress, transformOrigin: "top" }}
-        />
-      </div>
-
-      <div className="flex flex-col gap-2 pr-4">
-        {SECTIONS.map((sec) => {
-          const isActive = activeSection === sec.id;
+    <nav aria-label="Sections on this page" className="fixed right-1.5 top-1/2 -translate-y-1/2 z-40 hidden xl:block">
+      <ul className="flex flex-col items-end gap-1">
+        {SECTIONS.map((s) => {
+          const isActive = active === s.id;
           return (
-            <button
-              key={sec.id}
-              onClick={() => scrollTo(sec.id)}
-              className={`text-right transition-all px-2 py-1 rounded border-2 ${
-                isActive
-                  ? "bg-[#FFD600] text-[#111111] border-[#111111] brutal-shadow-sm font-black translate-x-[-2px]"
-                  : "bg-white/80 dark:bg-[#1A1A1A]/80 text-[#111111]/70 dark:text-[#F7F7F2]/70 border-transparent hover:border-[#111111] dark:hover:border-[#F7F7F2]"
-              }`}
-            >
-              {sec.label} {isActive ? "←" : ""}
-            </button>
+            <li key={s.id}>
+              <a href={`#${s.id}`} aria-current={isActive ? "true" : undefined} className="group/dot relative flex items-center justify-end w-4 h-7">
+                <span className="absolute right-6 whitespace-nowrap bg-ink text-[#FFD600] font-mono text-xs font-bold px-2 py-1 rounded opacity-0 translate-x-1 group-hover/dot:opacity-100 group-hover/dot:translate-x-0 group-focus-visible/dot:opacity-100 pointer-events-none transition-all">
+                  {s.label}
+                </span>
+                <span className={`block w-3 border-2 border-[#111111] dark:border-[#E8E6DF] transition-all ${isActive ? "h-7 bg-[#FFD600]" : "h-3 bg-white dark:bg-[#222222] group-hover/dot:bg-[#635BFF]"}`} />
+              </a>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ul>
+    </nav>
   );
 }

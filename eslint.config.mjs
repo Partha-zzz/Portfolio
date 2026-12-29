@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The previous portfolio, kept as a backup with its own config:
+    "version-1/**",
   ]),
 ]);
 

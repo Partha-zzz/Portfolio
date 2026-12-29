@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import CustomCursor from "@/components/CustomCursor";
-import ScrollProgress from "@/components/ScrollProgress";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import { ThemeProvider } from "../components/ThemeProvider";
+import CustomCursor from "../components/CustomCursor";
+import ScrollProgress from "../components/ScrollProgress";
+import CommandPalette from "../components/CommandPalette";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -70,12 +71,13 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#F7F7F2] dark:bg-[#181818] text-[#111111] dark:text-[#E8E6DF] font-sans selection:bg-[#FFD600] selection:text-[#111111] transition-colors duration-200">
+      <body className="graph-paper min-h-screen flex flex-col bg-page text-fg font-sans selection:bg-[#FFD600] selection:text-[#111111] transition-colors duration-200">
         <ThemeProvider>
           <CustomCursor />
           <ScrollProgress />
+          <CommandPalette />
           <Navbar />
-          <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+          <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6">
             {children}
           </main>
           <Footer />
