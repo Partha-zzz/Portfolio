@@ -47,17 +47,20 @@ export default function Hero() {
     <section className="pt-2 md:pt-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <div className="lg:col-span-7 relative">
-          <h1 className="text-[15.5vw] sm:text-8xl lg:text-[104px] xl:text-[124px] font-extrabold text-fg uppercase tracking-tighter leading-[0.88]">
-            <motion.span style={{ y: topY }} className="inline-block">I BUILD</motion.span>
-            <br />
-            <motion.span style={{ x: midX }} className="inline-block my-2">
-              <span className="inline-block bg-grape text-white px-3 md:px-4 pt-1.5 pb-1 border-3 border-line rounded-xl shadow-[8px_8px_0_#FFD600] transition-transform duration-200 hover:-rotate-1">
-                INTELLIGENT
-              </span>
-            </motion.span>
-            <br />
-            <motion.span style={{ y: lowY }} className="inline-block">SYSTEMS.</motion.span>
-          </h1>
+          {/* Sized from this column, so the longest word always fits beside the demo */}
+          <div className="@container">
+            <h1 className="text-[length:min(17cqw,124px)] font-extrabold text-fg uppercase tracking-tighter leading-[0.88]">
+              <motion.span style={{ y: topY }} className="inline-block">I BUILD</motion.span>
+              <br />
+              <motion.span style={{ x: midX }} className="inline-block my-2">
+                <span className="inline-block bg-grape text-white px-3 md:px-4 pt-1.5 pb-1 border-3 border-line rounded-xl shadow-[8px_8px_0_#FFD600] transition-transform duration-200 hover:-rotate-1">
+                  INTELLIGENT
+                </span>
+              </motion.span>
+              <br />
+              <motion.span style={{ y: lowY }} className="inline-block">SYSTEMS.</motion.span>
+            </h1>
+          </div>
 
           <Sticker rotate={10} className="hidden sm:block right-0 lg:right-2 xl:right-6 top-0 lg:-top-3">
             <Burst />
