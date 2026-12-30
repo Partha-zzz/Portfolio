@@ -1,4 +1,5 @@
 import React from "react";
+import AiFluency from "../components/AiFluency";
 import BuildLog from "../components/BuildLog";
 import BrutalButton from "../components/BrutalButton";
 import ContactCTA from "../components/ContactCTA";
@@ -56,11 +57,13 @@ export default function Home() {
         </div>
       </section>
 
+      <AiFluency />
+
       <WorkflowSection />
 
       <section id="skills" className="on-grape scroll-mt-24 full-bleed bg-[#635BFF] border-y-3 border-line py-16 md:py-24">
         <SectionHeading
-          number="03"
+          number="04"
           title="SKILLS & TOOLING."
           subtitle="Press a key. The display tells you how I use it and where I have used it."
           badge="TECHNICAL CAPABILITIES"
@@ -74,7 +77,7 @@ export default function Home() {
 
       <section id="lab" className="scroll-mt-24">
         <SectionHeading
-          number="05"
+          number="06"
           title="THE LAB."
           subtitle="Not everything needs to be a product. Experiments, learning projects, and active prototypes."
           badge="EXPERIMENTS"

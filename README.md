@@ -24,6 +24,7 @@ A high-impact, neo-brutalist personal portfolio website built with **Next.js (Ap
 ### 1. Summary / Home (`/`)
 - **Hero**: A robot that guesses the number you draw on it, using a small digit-reading network that runs in the browser.
 - **Selected Work**: Project folders that stack while scrolling, each with its own SVG artwork.
+- **AI Fluency**: The short videos I made with AI, how many views they got, and silent previews of the top three.
 - **Technical Workflow**: A runnable pipeline machine, from data to model to product.
 - **Skills**: A clickable keyboard that shows where each skill was used.
 - **Featured Credentials**: A deck of certificates you can throw aside, with a full-size viewer.

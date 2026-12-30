@@ -37,7 +37,7 @@ export default function FeaturedCredentials() {
   return (
     <section id="credentials" className="scroll-mt-24">
       <SectionHeading
-        number="04"
+        number="05"
         title="FEATURED CREDENTIALS."
         subtitle="Throw the top certificate aside to see the next one, or open it full size."
         badge="CERTIFICATE PREVIEW"

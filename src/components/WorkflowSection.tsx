@@ -102,7 +102,7 @@ export default function WorkflowSection() {
   return (
     <section id="workflow" className="scroll-mt-24">
       <SectionHeading
-        number="02"
+        number="03"
         title="FROM DATA → TO PRODUCT."
         subtitle="Press run and follow one batch through my workflow, or tap any machine to inspect it."
         badge="WORKFLOW"

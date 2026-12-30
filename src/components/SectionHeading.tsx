@@ -11,7 +11,7 @@ interface SectionHeadingProps {
   badgeColor?: "yellow" | "purple" | "black" | "white";
   className?: string;
   /** Set when the heading sits on a coloured band instead of the page background. */
-  tone?: "page" | "grape" | "sun";
+  tone?: "page" | "grape" | "sun" | "ink";
 }
 
 export default function SectionHeading({
@@ -23,12 +23,14 @@ export default function SectionHeading({
   className = "",
   tone = "page",
 }: SectionHeadingProps) {
-  const titleColor = { page: "text-fg", grape: "text-white", sun: "text-[#111111]" }[tone];
+  const titleColor = { page: "text-fg", grape: "text-white", sun: "text-[#111111]", ink: "text-white" }[tone];
   const subtitleColor = {
     page: "text-mute border-[#FFD600] dark:border-[#E8C400]",
     grape: "text-white border-[#FFD600]",
     sun: "text-[#111111] border-[#111111]",
+    ink: "text-white border-[#FFD600]",
   }[tone];
+  const numberColor = tone === "ink" ? "bg-white text-[#111111]" : "bg-[#111111] dark:bg-[#E8E6DF] text-white dark:text-[#181818]";
 
   const badgeBg = {
     yellow: "bg-[#FFD600] dark:bg-[#E8C400] text-[#111111]",
@@ -80,7 +82,7 @@ export default function SectionHeading({
         {number && (
           <motion.span
             variants={stampVariants}
-            className="font-mono text-sm md:text-base font-bold bg-[#111111] dark:bg-[#E8E6DF] text-white dark:text-[#181818] px-2.5 py-1 rounded brutal-shadow-sm border border-[#111111] dark:border-[#77756F]"
+            className={`font-mono text-sm md:text-base font-bold px-2.5 py-1 rounded brutal-shadow-sm border border-[#111111] dark:border-[#77756F] ${numberColor}`}
           >
             {number}
           </motion.span>

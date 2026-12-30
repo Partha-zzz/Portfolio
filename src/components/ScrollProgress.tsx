@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const SECTIONS = [
   { id: "work", label: "Work" },
+  { id: "ai-fluency", label: "AI fluency" },
   { id: "workflow", label: "Workflow" },
   { id: "skills", label: "Skills" },
   { id: "credentials", label: "Credentials" },

@@ -33,7 +33,7 @@ export default function BuildLog() {
   return (
     <section id="timeline" className="scroll-mt-24 full-bleed bg-sun border-y-3 border-line py-16 md:py-24">
       <SectionHeading
-        number="06"
+        number="07"
         title="BUILD LOG."
         subtitle="Real code milestones, ML pipelines and project releases. Pick one to print its receipt."
         badge="TIMELINE"
