@@ -22,7 +22,7 @@ A high-impact, neo-brutalist personal portfolio website built with **Next.js (Ap
 ## 🚀 Key Pages & Architecture
 
 ### 1. Summary / Home (`/`)
-- **Hero**: A small neural network that trains live in the browser; click the grid to add points.
+- **Hero**: A robot that guesses the number you draw on it, using a small digit-reading network that runs in the browser.
 - **Selected Work**: Project folders that stack while scrolling, each with its own SVG artwork.
 - **Technical Workflow**: A runnable pipeline machine, from data to model to product.
 - **Skills**: A clickable keyboard that shows where each skill was used.
@@ -114,7 +114,7 @@ Portfolio/
 ├── src/
 │   ├── app/               # Next.js App Router pages (about, work, lab, certifications, contact)
 │   ├── components/        # Reusable Neo-Brutalist UI components
-│   ├── lib/               # The tiny neural network behind the hero
+│   ├── lib/               # The digit-reading network behind the hero robot
 │   └── data/              # Typed datasets (projects, lab items, skills, credentials, build logs)
 ├── version-1/             # The previous version of this portfolio, kept as a backup
 ├── .env.example           # Example environment variables file

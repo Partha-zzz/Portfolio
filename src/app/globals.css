@@ -222,13 +222,19 @@ body {
   }
 }
 
-.spin-slow {
-  animation: spin-slow 18s linear infinite;
+/* The hero robot blinks now and then */
+.bot-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bot-blink 4.5s infinite;
 }
 
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
+@keyframes bot-blink {
+  0%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
   }
 }
 
@@ -324,7 +330,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track,
-  .spin-slow,
+  .bot-blink,
   .belt-running,
   .tv-static,
   .animate-pulse {

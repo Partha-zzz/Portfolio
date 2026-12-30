@@ -2,38 +2,10 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import BrutalButton from "./BrutalButton";
-import Sticker from "./Sticker";
-import TrainMe from "./TrainMe";
-
-function Burst() {
-  return (
-    <div className="relative w-28 h-28">
-      <svg viewBox="0 0 120 120" className="absolute inset-0 w-full h-full" aria-hidden="true">
-        <polygon
-          points={Array.from({ length: 32 }, (_, i) => {
-            const r = i % 2 ? 48 : 58;
-            const a = (i / 32) * Math.PI * 2;
-            return `${(60 + Math.cos(a) * r).toFixed(1)},${(60 + Math.sin(a) * r).toFixed(1)}`;
-          }).join(" ")}
-          fill="#635BFF"
-          stroke="#111111"
-          strokeWidth="3"
-        />
-      </svg>
-      <svg viewBox="0 0 120 120" className="spin-slow absolute inset-0 w-full h-full" aria-hidden="true">
-        <defs>
-          <path id="burst-ring" d="M 60 60 m -36 0 a 36 36 0 1 1 72 0 a 36 36 0 1 1 -72 0" />
-        </defs>
-        <text fontFamily="var(--font-space-mono), monospace" fontSize="13" fontWeight="bold" fill="#FFFFFF">
-          <textPath href="#burst-ring" textLength="222">CSE × AI/ML × DATA ×</textPath>
-        </text>
-      </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-3xl" aria-hidden="true">⚡</span>
-    </div>
-  );
-}
+import DigitBot from "./DigitBot";
 
 export default function Hero() {
   const { scrollY } = useScroll();
@@ -62,10 +34,6 @@ export default function Hero() {
             </h1>
           </div>
 
-          <Sticker rotate={10} className="hidden sm:block right-0 lg:right-2 xl:right-6 top-0 lg:-top-3">
-            <Burst />
-          </Sticker>
-
           <div className="mt-8 flex items-center gap-5 sm:gap-6">
             <div className="relative shrink-0 w-24 h-24 sm:w-28 sm:h-28">
               <div className="absolute inset-0 bg-sun rounded-full translate-x-2 translate-y-2 border-3 border-line" />
@@ -84,10 +52,12 @@ export default function Hero() {
         </div>
 
         <div className="lg:col-span-5 relative">
-          <TrainMe />
-          <p className="mt-6 font-medium text-mute leading-relaxed">
-            <strong className="text-fg">That is a real neural network</strong>, learning in your browser right now.
-            Click the grid to add points and watch it change its mind.
+          <DigitBot />
+          <p className="mt-6 text-center font-medium text-mute leading-relaxed">
+            It learned from 60,000 handwritten digits and runs right in your browser.{" "}
+            <Link href="/lab/mnist-neural-network-experiment" className="font-bold text-fg underline decoration-2 decoration-sun underline-offset-4 hover:bg-sun hover:text-ink">
+              See my digit experiment
+            </Link>
           </p>
         </div>
       </div>
