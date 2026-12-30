@@ -1,8 +1,7 @@
 /**
- * Public view counts, read from the channel pages on COUNTED_ON: every Instagram
- * reel added up, plus the YouTube channel total. Update all the numbers together.
+ * Public view counts from the channel pages: every Instagram reel added up, plus
+ * the YouTube channel total. Update all the numbers together.
  */
-export const COUNTED_ON = "30 Dec 2026";
 export const PLATFORM_VIEWS = { Instagram: "6.8M", YouTube: "2.6M" };
 /** The two platforms together, rounded down */
 export const TOTAL_VIEWS_MILLIONS = 9;

@@ -1,6 +1,5 @@
 import React from "react";
-import { AI_VIDEOS, COUNTED_ON, PLATFORM_VIEWS, TOTAL_VIEWS_MILLIONS } from "../data/aiVideos";
-import BrutalButton from "./BrutalButton";
+import { AI_VIDEOS, PLATFORM_VIEWS, TOTAL_VIEWS_MILLIONS } from "../data/aiVideos";
 import CountUp from "./CountUp";
 import ReelCard from "./ReelCard";
 import SectionHeading from "./SectionHeading";
@@ -21,20 +20,17 @@ export default function AiFluency() {
         />
 
         <div className="@container self-center lg:col-span-4 xl:col-span-1">
-          {/* Sized so the number, the line under it and, on wide screens, the heading all end at the same edge */}
-          <p className="font-extrabold uppercase text-[length:min(51.3cqw,265px)]">
-            <span className="block text-[#FFD600] tracking-tighter leading-[0.8] -ml-[0.03em]">
-              <CountUp value={TOTAL_VIEWS_MILLIONS} />M+
-            </span>
-            <span className="block mt-[0.4em] text-[0.247em] tracking-tighter leading-none">views in 3 weeks</span>
-          </p>
-          <p className="mt-6 font-mono text-xs md:text-sm font-bold leading-relaxed text-white/80">
-            {PLATFORM_VIEWS.Instagram} on Instagram, {PLATFORM_VIEWS.YouTube} on YouTube. <span className="inline-block">Counted {COUNTED_ON}.</span>
-          </p>
-          <div className="mt-8">
-            <BrutalButton href="/certifications?view=ai-fluency-anthropic" variant="yellow" icon>
-              SEE MY AI FLUENCY CERTIFICATE
-            </BrutalButton>
+          {/* Sized so all three lines and, on wide screens, the heading end at the same edge */}
+          <div className="text-[length:min(51.3cqw,265px)]">
+            <p className="font-extrabold uppercase">
+              <span className="block text-[#FFD600] tracking-tighter leading-[0.8] -ml-[0.03em]">
+                <CountUp value={TOTAL_VIEWS_MILLIONS} />M+
+              </span>
+              <span className="block mt-[0.4em] text-[0.247em] tracking-tighter leading-none">views in 3 weeks</span>
+            </p>
+            <p className="mt-[1.1em] font-mono text-[0.0915em] font-bold leading-tight whitespace-nowrap text-white/85">
+              {PLATFORM_VIEWS.Instagram} on Instagram, {PLATFORM_VIEWS.YouTube} on YouTube
+            </p>
           </div>
         </div>
 
